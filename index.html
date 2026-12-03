@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Відпрацювання нападаючого удару • Настільний теніс | Онлайн-заняття • Медколедж</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF7EF; --surface:#FFFFFF; --ink:#1E2433; --muted:#5A6478;
+  --line:#EFE7D6; --line2:#E2DCCB; --cool:#EEF2FA;
+  --blue:#1B57D6; --blue-deep:#123C9E; --sky:#7FB4FF; --blue-tint:#E8EFFF;
+  --orange:#FF7A1A; --orange-deep:#C25400; --orange-tint:#FFF0E2;
+  --amber:#F5A300; --yellow:#FFC93C; --amber-deep:#B45309; --amber-tint:#FFF4DC;
+  --red:#E23A2E; --coral:#FF6B57; --red-tint:#FDECEA;
+  --green:#1FA84F; --green-tint:#EAF7EE;
+  --teal:#0FA3A3; --teal-tint:#E4F6F6;
+  --magenta:#D6338F; --magenta-tint:#FCEAF4;
+  --nav-h:72px;
+  --shadow:0 12px 32px rgba(30,42,90,.09);
+  --shadow-blue:0 10px 26px rgba(27,87,214,.28);
+  --r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--blue) #F1EBDE}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:#F1EBDE;border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--blue),var(--orange));border-radius:8px;border:2px solid #F1EBDE}
+::-webkit-scrollbar-thumb:hover{background:var(--blue-deep)}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--yellow);color:var(--ink)}
+h1,h2,h3,.disp{font-family:'Unbounded','Manrope',sans-serif;line-height:1.18;letter-spacing:-.01em}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:var(--blue)}
+button{font-family:inherit;cursor:pointer}
+img,svg,canvas{display:block;max-width:100%}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.blob.b1{width:560px;height:560px;left:-160px;top:-120px;background:radial-gradient(circle,#FFE2C4,#FFD37100 70%);animation:drift1 26s ease-in-out infinite alternate}
+.blob.b2{width:640px;height:640px;right:-200px;top:22%;background:radial-gradient(circle,#D3E1FF,#B9CFFF00 70%);animation:drift2 32s ease-in-out infinite alternate}
+.blob.b3{width:520px;height:520px;left:12%;bottom:-220px;background:radial-gradient(circle,#FBD9EC,#F6C6E200 70%);animation:drift3 38s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(120px,90px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-140px,-70px) scale(.92)}}
+@keyframes drift3{to{transform:translate(90px,-110px) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+header{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:18px;
+  padding:0 22px;background:rgba(251,247,239,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 30px rgba(30,42,90,.10)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.brand svg{width:36px;height:36px}
+.brand b{font-family:'Unbounded';font-size:.76rem;font-weight:700;line-height:1.25;display:block}
+.brand small{display:block;font-size:.6rem;font-weight:600;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+nav{display:flex;gap:4px;margin:0 auto;overflow-x:auto;scrollbar-width:none;padding:4px}
+nav::-webkit-scrollbar{display:none}
+.nav-link{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:.83rem;padding:8px 13px;border-radius:999px;border:1.5px solid transparent;transition:.22s;white-space:nowrap}
+.nav-link:hover{color:var(--blue);background:var(--blue-tint)}
+.nav-link.active{color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue-deep));box-shadow:var(--shadow-blue)}
+.head-right{display:flex;align-items:center;gap:10px;flex:none}
+.prog-chip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-weight:800;font-size:.8rem;text-decoration:none;color:var(--ink)}
+.prog-chip svg{width:28px;height:28px;transform:rotate(-90deg)}
+.prog-chip .rbg{stroke:var(--line2);stroke-width:4;fill:none}
+.prog-chip .rfg{stroke:var(--green);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:69.1;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.sound-btn{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.78rem;color:var(--ink);transition:.2s}
+.sound-btn:hover{border-color:var(--blue);color:var(--blue)}
+.sound-btn[aria-pressed="true"]{background:var(--blue-tint);border-color:var(--blue);color:var(--blue-deep)}
+.sound-btn .ic{width:18px;height:18px}
+
+main{position:relative;z-index:1}
+.container{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:92px 0;position:relative;scroll-margin-top:calc(var(--nav-h) + 18px)}
+section::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#warmup::before{background:radial-gradient(700px 420px at 8% 0%,rgba(255,122,26,.10),transparent 65%)}
+#technique::before{background:radial-gradient(760px 460px at 92% 4%,rgba(27,87,214,.09),transparent 65%)}
+#game::before{background:radial-gradient(800px 480px at 10% 10%,rgba(31,168,79,.09),transparent 65%)}
+#cooldown::before{background:radial-gradient(700px 440px at 90% 8%,rgba(15,163,163,.12),transparent 65%)}
+#quiz::before{background:radial-gradient(700px 440px at 6% 6%,rgba(27,87,214,.08),transparent 65%)}
+#homework::before{background:radial-gradient(760px 460px at 94% 4%,rgba(214,51,143,.09),transparent 65%)}
+.sec-head{margin-bottom:42px;max-width:780px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.k-orange{background:var(--orange-tint);color:var(--orange-deep);border:1px solid #F6D9BC}
+.k-blue{background:var(--blue-tint);color:var(--blue-deep);border:1px solid #D4DEFF}
+.k-green{background:var(--green-tint);color:#157A3B;border:1px solid #CBE9D4}
+.k-teal{background:var(--teal-tint);color:#0B7C7C;border:1px solid #C4E8E8}
+.k-magenta{background:var(--magenta-tint);color:#A61E6B;border:1px solid #F3CDE3}
+.sec-head h2{font-size:clamp(1.45rem,3.1vw,2.35rem);font-weight:700;margin-bottom:14px}
+.sec-head .lead{color:var(--muted);font-size:1.02rem;font-weight:500}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.c-orange{background:var(--orange-tint);color:var(--orange-deep)}
+.c-amber{background:var(--amber-tint);color:var(--amber-deep)}
+.c-blue{background:var(--blue-tint);color:var(--blue-deep)}
+.c-green{background:var(--green-tint);color:#157A3B}
+.c-red{background:var(--red-tint);color:#B3261E}
+.c-teal{background:var(--teal-tint);color:#0B7C7C}
+.c-magenta{background:var(--magenta-tint);color:#A61E6B}
+.c-gray{background:var(--cool);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:999px;padding:13px 26px;font-weight:800;font-size:.92rem;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s;user-select:none}
+.btn:active{transform:scale(.96)}
+.btn-blue{background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;box-shadow:var(--shadow-blue)}
+.btn-blue:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(27,87,214,.36)}
+.btn-orange{background:linear-gradient(135deg,#FFA054,var(--orange));color:#fff;box-shadow:0 10px 24px rgba(255,122,26,.34)}
+.btn-orange:hover{transform:translateY(-2px)}
+.btn-amber{background:linear-gradient(135deg,var(--yellow),var(--amber));color:#4A2E00;box-shadow:0 10px 24px rgba(245,163,0,.32)}
+.btn-amber:hover{transform:translateY(-2px)}
+.btn-green{background:linear-gradient(135deg,#2BC463,var(--green));color:#fff;box-shadow:0 10px 24px rgba(31,168,79,.3)}
+.btn-green:hover{transform:translateY(-2px)}
+.btn-teal{background:linear-gradient(135deg,#17BDBD,var(--teal));color:#fff;box-shadow:0 10px 24px rgba(15,163,163,.3)}
+.btn-teal:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--surface);border:1.5px solid var(--line2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn-sm{padding:9px 18px;font-size:.82rem}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;border:1.5px solid var(--line2);background:var(--surface);color:var(--ink);transition:.2s}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+.icon-btn .ic{width:19px;height:19px}
+
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+[data-reveal].revealed{opacity:1;transform:none}
+
+#hero{padding:calc(var(--nav-h) + 58px) 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
+.hero-kicker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+#hero h1{font-size:clamp(1.75rem,4.6vw,3.55rem);font-weight:900;margin-bottom:20px}
+#hero h1 .hl{background:linear-gradient(100deg,var(--blue) 5%,var(--orange) 55%,var(--magenta) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--muted);font-size:1.06rem;font-weight:500;max-width:560px;margin-bottom:26px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:380px}
+.orbit-ring{position:absolute;width:min(400px,92%);aspect-ratio:1;border:2px dashed #D9D2BE;border-radius:50%;animation:spin 60s linear infinite reverse}
+.hero-paddle{width:min(250px,56vw);filter:drop-shadow(0 26px 34px rgba(150,60,20,.26));animation:paddlefloat 6s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes paddlefloat{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(6deg) translateY(-14px)}}
+.hero-ball{position:absolute;width:58px;top:16%;right:20%;filter:drop-shadow(0 10px 14px rgba(190,90,0,.35));animation:ballbounce 1.7s cubic-bezier(.35,0,.65,1) infinite}
+@keyframes ballbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(120px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb-chip{position:absolute;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.8rem;display:flex;gap:8px;align-items:center;animation:chipfloat 5s ease-in-out infinite}
+@keyframes chipfloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.orb-chip .dot{width:10px;height:10px;border-radius:50%}
+.oc1{top:8%;left:6%;animation-delay:.4s}.oc2{top:30%;right:0%;animation-delay:1.3s}.oc3{bottom:24%;left:0%;animation-delay:2.1s}
+.record-card{position:absolute;bottom:2%;right:4%;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 18px;display:flex;gap:12px;align-items:center;animation:chipfloat 7s ease-in-out infinite .8s}
+.record-card .ic{width:26px;height:26px;color:var(--amber)}
+.record-card small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.record-card b{font-family:'JetBrains Mono';font-size:1.25rem;color:var(--blue-deep)}
+.hero-entr{animation:entr .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes entr{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.plan{margin-top:56px}
+.plan-title{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px}
+.plan-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.plan-item{position:relative;display:flex;flex-direction:column;gap:7px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px 14px;text-decoration:none;color:var(--ink);transition:.25s;box-shadow:0 6px 18px rgba(30,42,90,.05)}
+.plan-item:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:var(--shadow)}
+.plan-item .pnum{font-family:'JetBrains Mono';font-size:.66rem;font-weight:700;color:var(--muted);letter-spacing:.15em}
+.plan-item .ic{width:22px;height:22px;color:var(--blue)}
+.plan-item b{font-size:.85rem;line-height:1.3}
+.plan-item small{font-size:.7rem;color:var(--muted);font-weight:600}
+.plan-item .pstat{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;color:transparent;transition:.3s}
+.plan-item.done{border-color:#BFE5CC;background:linear-gradient(180deg,#fff,#F3FBF5)}
+.plan-item.done .pstat{background:var(--green);border-color:var(--green);color:#fff}
+.plan-item .pstat .ic{width:12px;height:12px;stroke-width:3.4}
+
+.warm-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:26px;align-items:start}
+.video-card{display:block;text-decoration:none;color:var(--ink);overflow:hidden;transition:.25s;position:relative}
+.video-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(190,100,20,.18)}
+.video-poster{position:relative;aspect-ratio:16/9.4;background:linear-gradient(140deg,#FFE3C8,#FFCE9E 45%,#FFB877);display:flex;align-items:flex-end;justify-content:center;gap:6%;padding:0 8% 8%;overflow:hidden}
+.video-poster::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 80% 0%,rgba(255,255,255,.75),transparent 70%)}
+.video-poster canvas{width:26%;height:auto;position:relative}
+.play-big{position:absolute;top:42%;left:50%;translate:-50% -50%;width:78px;height:78px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(140,70,0,.3);transition:.25s}
+.play-big::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2.5px solid rgba(255,255,255,.85);animation:pulse-ring 2s ease-out infinite}
+@keyframes pulse-ring{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.play-big .ic{width:32px;height:32px;color:var(--red);margin-left:4px}
+.video-card:hover .play-big{transform:scale(1.1)}
+.yt-badge{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.94);border-radius:999px;padding:6px 13px;font-weight:800;font-size:.72rem;color:#C00}
+.yt-badge .ic{width:19px;height:19px}
+.dur-badge{position:absolute;top:14px;right:14px;background:rgba(30,36,51,.85);color:#fff;border-radius:8px;padding:4px 10px;font-family:'JetBrains Mono';font-size:.7rem;font-weight:700}
+.video-foot{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line)}
+.video-foot b{font-size:.95rem;display:block}
+.video-foot small{color:var(--muted);font-weight:600;font-size:.76rem}
+.video-foot .go{flex:none;display:inline-flex;align-items:center;gap:7px;color:var(--blue);font-weight:800;font-size:.82rem}
+.warm-note{margin-top:14px;font-size:.82rem;color:var(--muted);font-weight:500;display:flex;gap:8px;align-items:flex-start}
+.warm-note .ic{color:var(--orange-deep);margin-top:3px}
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ex-card{padding:16px;display:flex;gap:14px;align-items:flex-start;transition:.22s}
+.ex-card:hover{transform:translateY(-3px);border-color:#F6D9BC;box-shadow:0 14px 30px rgba(200,110,20,.12)}
+.ex-card canvas{width:72px;height:72px;flex:none;background:linear-gradient(160deg,#FFF6EC,#FFEAD6);border-radius:14px;border:1px solid #F6E0C6}
+.ex-card .exn{font-family:'JetBrains Mono';font-size:.62rem;font-weight:700;color:var(--orange-deep);letter-spacing:.14em}
+.ex-card b{font-size:.86rem;display:block;line-height:1.3;margin:2px 0 6px}
+.ex-card .chips{display:flex;flex-wrap:wrap;gap:5px}
+.ex-card .chips .chip{font-size:.64rem;padding:3px 9px}
+.ex-card p{font-size:.72rem;color:var(--muted);font-weight:500;margin-top:6px;line-height:1.45}
+.warm-bottom{margin-top:16px;display:grid;grid-template-columns:1fr;gap:16px}
+.pulse-card{padding:22px}
+.pulse-card h3{font-size:.95rem;display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.pulse-card h3 .ic{color:var(--red)}
+.pulse-card p{font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:14px}
+.pulse-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pulse-row input{width:110px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line2);font-family:'JetBrains Mono';font-size:1rem;font-weight:700;background:var(--paper);color:var(--ink)}
+.pulse-row input:focus{outline:none;border-color:var(--red)}
+.pulse-result{margin-top:12px;font-weight:700;font-size:.86rem;display:flex;align-items:center;gap:10px;min-height:30px;flex-wrap:wrap}
+.pulse-result .pv{font-family:'JetBrains Mono';font-size:1.3rem}
+.zonebar{margin-top:14px;height:14px;border-radius:8px;background:linear-gradient(90deg,#CBD5E8 0 22%,var(--yellow) 22% 45%,var(--blue) 45% 76%,var(--red) 76% 100%)}
+.zonebar-labels{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:.62rem;color:var(--muted);font-weight:700;margin-top:5px}
+.done-card{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:linear-gradient(150deg,#FFFDF7,#FFF1E2)}
+.done-card p{font-size:.82rem;color:var(--muted);font-weight:500}
+
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.tech-left{position:sticky;top:calc(var(--nav-h) + 20px)}
+.tech-stage{overflow:hidden;position:relative}
+.tech-stage canvas{width:100%;aspect-ratio:1/.92}
+.tech-stage-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line)}
+.tech-stage-bar .lbl{font-weight:800;font-size:.82rem;display:flex;gap:8px;align-items:center;color:var(--blue-deep)}
+.tech-info{padding:22px;margin-top:16px}
+.tech-info.flash{animation:flashin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes flashin{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tech-info h3{font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.tech-info h3 .pbadge{font-family:'JetBrains Mono';font-size:.7rem;background:var(--blue);color:#fff;border-radius:8px;padding:3px 8px}
+.tech-info>p{font-size:.88rem;color:var(--muted);font-weight:500;margin-bottom:14px}
+.keylist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.keylist li{display:flex;gap:9px;font-size:.84rem;font-weight:600;align-items:flex-start}
+.keylist .ic{color:var(--green);margin-top:3px;width:16px;height:16px;stroke-width:3}
+.callout{border-radius:14px;padding:12px 15px;font-size:.8rem;font-weight:600;display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.callout .ic{margin-top:2px}
+.co-red{background:var(--red-tint);color:#8F1D14;border:1px solid #F4CCC7}
+.co-green{background:var(--green-tint);color:#116233;border:1px solid #CBE9D4}
+.tech-prog{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.tech-prog .bar{flex:1;height:9px;background:var(--cool);border-radius:6px;overflow:hidden}
+.tech-prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.tech-prog span{font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.phase-list{display:flex;flex-direction:column;gap:11px}
+.phase-btn{display:flex;gap:14px;align-items:center;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:15px 17px;transition:.22s;width:100%;position:relative}
+.phase-btn:hover{border-color:var(--sky);transform:translateX(4px)}
+.phase-btn.active{border-color:var(--blue);background:linear-gradient(120deg,#fff,var(--blue-tint));box-shadow:0 10px 26px rgba(27,87,214,.14);transform:translateX(6px)}
+.phase-btn .pn{flex:none;width:38px;height:38px;border-radius:12px;background:var(--cool);color:var(--blue-deep);font-family:'JetBrains Mono';font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:.22s}
+.phase-btn.active .pn{background:var(--blue);color:#fff}
+.phase-btn b{display:block;font-size:.92rem}
+.phase-btn small{color:var(--muted);font-weight:600;font-size:.74rem;line-height:1.4;display:block}
+.phase-btn .seen{position:absolute;right:14px;top:14px;width:19px;height:19px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);transition:.3s}
+.phase-btn.seen .seen{opacity:1;transform:none}
+.phase-btn .seen .ic{width:11px;height:11px;stroke-width:3.5}
+.yt-mini{margin-top:16px;display:flex;align-items:center;gap:12px;padding:15px 18px;text-decoration:none;color:var(--ink);transition:.22s}
+.yt-mini:hover{transform:translateY(-3px);border-color:#F4B9B2}
+.yt-mini .ic{width:26px;height:26px;color:#C00}
+.yt-mini b{font-size:.85rem;display:block}
+.yt-mini small{font-size:.72rem;color:var(--muted);font-weight:600}
+.yt-mini .go{margin-left:auto;color:var(--blue);font-weight:800;font-size:.78rem;display:flex;align-items:center;gap:5px;white-space:nowrap}
+
+.game-shell{border:2px solid #CDE9D6;border-radius:26px;background:var(--surface);box-shadow:0 24px 60px rgba(20,90,50,.12);overflow:hidden}
+.game-hud{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,#FDFFFD,#F2FAF4)}
+.scoreboard{display:flex;align-items:center;gap:10px;background:var(--ink);border-radius:14px;padding:8px 16px;color:#fff}
+.scoreboard .sb-name{font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9FB4E8}
+.scoreboard .sb-side{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.scoreboard b{font-family:'JetBrains Mono';font-size:1.5rem;font-weight:700}
+.scoreboard .sb-you b{color:#FFC93C}
+.scoreboard .sb-opp b{color:#FF8A7A}
+.scoreboard .sb-colon{font-family:'JetBrains Mono';font-size:1.3rem;color:#5A6478;padding:0 2px}
+.hud-stat{display:flex;flex-direction:column;line-height:1.2}
+.hud-stat small{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hud-stat b{font-family:'JetBrains Mono';font-size:1.3rem;font-weight:700;color:var(--ink)}
+.hud-stat b.score{color:var(--blue-deep)}
+.hud-rally{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--yellow),var(--orange));color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:.85rem;box-shadow:0 6px 16px rgba(255,122,26,.4);animation:combopop .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes combopop{from{transform:scale(.6)}to{transform:scale(1)}}
+.hud-right{margin-left:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.diff-seg{display:flex;background:var(--cool);border-radius:999px;padding:4px;gap:3px}
+.diff-btn{border:none;background:transparent;border-radius:999px;padding:8px 15px;font-weight:800;font-size:.76rem;color:var(--muted);transition:.2s}
+.diff-btn:hover{color:var(--ink)}
+.diff-btn[aria-pressed="true"]{background:var(--surface);color:var(--blue-deep);box-shadow:0 3px 10px rgba(30,42,90,.14)}
+.canvas-wrap{position:relative;background:#FDFBF5}
+#gameCanvas{width:100%;aspect-ratio:16/8.4;min-height:320px;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.game-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(255,255,255,.86);z-index:5;overflow:auto}
+.ov-card{max-width:540px;width:100%;text-align:center;background:var(--surface);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 26px 60px rgba(30,42,90,.18);padding:30px 30px 26px;animation:entr .45s cubic-bezier(.2,.7,.2,1)}
+.ov-card h3{font-size:1.3rem;margin-bottom:10px}
+.ov-card>p{font-size:.86rem;color:var(--muted);font-weight:500;margin-bottom:16px}
+.howto{display:flex;flex-direction:column;gap:9px;text-align:left;margin-bottom:16px}
+.howto div{display:flex;gap:11px;align-items:center;font-size:.83rem;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.howto .zdot{flex:none;width:14px;height:14px;border-radius:5px}
+.set-note{font-size:.8rem;font-weight:800;color:var(--blue-deep);background:var(--blue-tint);border:1px dashed #B9CCF6;border-radius:12px;padding:9px 14px;margin-bottom:18px}
+.kbd-hint{margin-top:14px;font-size:.72rem;color:var(--muted);font-weight:600}
+.kbd-hint kbd{background:var(--cool);border:1px solid var(--line2);border-bottom-width:2.5px;border-radius:6px;padding:1px 7px;font-family:'JetBrains Mono';font-size:.68rem}
+.end-medal{width:74px;height:74px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(180,120,0,.3)}
+.end-medal .ic{width:36px;height:36px;color:#fff}
+.end-score{font-family:'JetBrains Mono';font-size:2.5rem;font-weight:700;color:var(--blue-deep);line-height:1.1}
+.end-avg{font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:14px}
+.end-stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.end-advice{background:var(--amber-tint);border:1px solid #F3DDAE;border-radius:14px;padding:13px 16px;font-size:.8rem;font-weight:600;color:#7A4A00;text-align:left;margin-bottom:18px}
+.end-advice a{font-weight:800}
+.ov-btns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.game-foot{padding:16px 20px 20px;border-top:1px solid var(--line);background:linear-gradient(120deg,#F2FAF4,#FDFFFD)}
+#actionBtn{width:100%;padding:17px;font-size:1.08rem;border-radius:16px;letter-spacing:.02em}
+#actionBtn.ready{background:linear-gradient(135deg,#2BC463,var(--green));color:#fff;box-shadow:0 0 0 5px rgba(31,168,79,.22),0 12px 28px rgba(31,168,79,.4)}
+.game-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:13px;font-size:.74rem;font-weight:700;color:var(--muted)}
+.game-legend .lg{display:flex;align-items:center;gap:7px}
+.game-legend .zdot{width:12px;height:12px;border-radius:4px}
+.game-legend .hint{margin-left:auto;font-weight:600}
+
+.cool-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:start}
+.breath-card{padding:28px;text-align:center;position:relative;overflow:hidden}
+.breath-card::before{content:"";position:absolute;inset:0;background:radial-gradient(360px 260px at 50% 30%,rgba(15,163,163,.09),transparent 70%);pointer-events:none}
+.breath-card h3{font-size:1.05rem;margin-bottom:4px}
+.breath-card .sub{font-size:.78rem;color:var(--muted);font-weight:600;margin-bottom:18px}
+.breath-stage{position:relative;width:min(280px,80%);margin:0 auto 18px}
+.breath-stage svg{width:100%;height:auto}
+.ring-bg{fill:none;stroke:var(--teal-tint);stroke-width:7}
+.ring-prog{fill:none;stroke:url(#breathRingGrad);stroke-width:7;stroke-linecap:round;stroke-dasharray:741.4;stroke-dashoffset:741.4;transform:rotate(-90deg);transform-origin:130px 130px}
+.breath-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#breathPhase{font-family:'Unbounded';font-weight:700;font-size:1rem;color:#0B7C7C;transition:color .4s}
+#breathCount{font-family:'JetBrains Mono';font-size:2.1rem;font-weight:700;color:var(--ink);line-height:1.15}
+#breathCycle{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.breath-card.phase-in #breathPhase{color:var(--teal)}
+.breath-card.phase-hold #breathPhase{color:var(--amber-deep)}
+.breath-card.phase-out #breathPhase{color:var(--blue-deep)}
+.breath-btns{display:flex;gap:10px;justify-content:center;position:relative}
+.stretch-list{display:flex;flex-direction:column;gap:11px}
+.stretch-row{display:flex;align-items:center;gap:15px;padding:15px 18px;transition:.2s}
+.stretch-row:hover{transform:translateX(4px);border-color:#BFE3E3}
+.stretch-row .sd{flex:none;width:40px;height:40px;border-radius:13px;background:var(--teal-tint);color:#0B7C7C;display:flex;align-items:center;justify-content:center}
+.stretch-row .sd .ic{width:19px;height:19px}
+.stretch-row b{font-size:.88rem;display:block;line-height:1.3}
+.stretch-row small{font-size:.72rem;color:var(--muted);font-weight:600}
+.stretch-row .dose{margin-left:auto;flex:none}
+.recovery-note{margin-top:16px;padding:18px 20px;display:flex;gap:13px;align-items:flex-start;background:linear-gradient(140deg,#F0FBFB,#E4F6F6);border:1px solid #C4E8E8;border-radius:16px}
+.recovery-note .ic{color:var(--teal);width:24px;height:24px;margin-top:2px}
+.recovery-note b{font-size:.86rem;display:block;margin-bottom:3px}
+.recovery-note p{font-size:.78rem;color:#0B6B6B;font-weight:600}
+.cool-done{margin-top:16px;display:flex;justify-content:flex-end}
+
+.quiz-wrap{max-width:820px;margin:0 auto}
+.quiz-top{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-top .bar{flex:1;min-width:160px;height:10px;background:var(--cool);border-radius:6px;overflow:hidden}
+.quiz-top .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--magenta));transition:width .45s cubic-bezier(.2,.8,.2,1);border-radius:6px}
+.quiz-top .qcount{font-family:'JetBrains Mono';font-weight:700;font-size:.8rem;color:var(--muted)}
+.quiz-card{padding:30px}
+.q-text{font-family:'Unbounded';font-size:1.06rem;font-weight:700;margin-bottom:22px;line-height:1.4}
+.q-opts{display:flex;flex-direction:column;gap:11px}
+.q-opt{display:flex;gap:14px;align-items:center;text-align:left;background:var(--paper);border:1.5px solid var(--line2);border-radius:15px;padding:14px 17px;font-size:.9rem;font-weight:600;transition:.18s;width:100%;color:var(--ink)}
+.q-opt:hover:not([disabled]){border-color:var(--blue);background:var(--blue-tint);transform:translateX(5px)}
+.q-opt .ql{flex:none;width:34px;height:34px;border-radius:11px;background:var(--surface);border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-weight:700;font-size:.82rem;color:var(--muted);transition:.18s}
+.q-opt.correct{border-color:var(--green);background:var(--green-tint);animation:flashin .4s}
+.q-opt.correct .ql{background:var(--green);border-color:var(--green);color:#fff}
+.q-opt.wrong{border-color:var(--red);background:var(--red-tint)}
+.q-opt.wrong .ql{background:var(--red);border-color:var(--red);color:#fff}
+.q-opt[disabled]{cursor:default;opacity:.85}
+.q-opt.correct[disabled],.q-opt.wrong[disabled]{opacity:1}
+.q-why{margin-top:18px;border-radius:14px;padding:14px 17px;font-size:.84rem;font-weight:600;display:flex;gap:11px;align-items:flex-start;animation:flashin .45s}
+.q-why.ok{background:var(--green-tint);color:#116233;border:1px solid #CBE9D4}
+.q-why.no{background:var(--red-tint);color:#8F1D14;border:1px solid #F4CCC7}
+.q-why .ic{margin-top:2px}
+.q-next{margin-top:18px;display:flex;justify-content:flex-end}
+.quiz-end{text-align:center}
+.qring{position:relative;width:170px;margin:6px auto 16px}
+.qring svg{width:100%;transform:rotate(-90deg)}
+.qring .bgc{fill:none;stroke:var(--cool);stroke-width:11}
+.qring .fgc{fill:none;stroke:url(#quizGrad);stroke-width:11;stroke-linecap:round;stroke-dasharray:452.4;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.qring .qr-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.qring .qr-in b{font-family:'JetBrains Mono';font-size:2.1rem;color:var(--blue-deep)}
+.qring .qr-in small{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.q-grade{font-family:'Unbounded';font-weight:700;font-size:1.15rem;margin-bottom:6px}
+.q-verdict{color:var(--muted);font-weight:600;font-size:.9rem;margin-bottom:18px}
+.q-mistakes{text-align:left;margin:0 auto 20px;max-width:600px;display:flex;flex-direction:column;gap:9px}
+.q-mistakes .qm{background:var(--red-tint);border:1px solid #F4CCC7;border-radius:13px;padding:12px 15px;font-size:.79rem;font-weight:600;color:#7C1710}
+.q-mistakes .qm b{display:block;color:#8F1D14;margin-bottom:3px}
+.q-mistakes .qm .fix{color:#116233}
+
+.hw-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start;margin-bottom:34px}
+.hw-task{padding:28px}
+.hw-task .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.hw-task h3{font-size:1.12rem;margin-bottom:12px;line-height:1.35}
+.hw-task>p{font-size:.88rem;color:var(--muted);font-weight:500;margin-bottom:18px}
+.hw-task>p b{color:var(--magenta)}
+.hw-prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hw-prog .bar{flex:1;height:10px;background:var(--magenta-tint);border-radius:6px;overflow:hidden}
+.hw-prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--magenta),var(--orange));transition:width .5s cubic-bezier(.2,.8,.2,1);border-radius:6px}
+.hw-prog span{font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.hw-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.hw-check{display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;font-size:.85rem;font-weight:600;transition:.2s;color:var(--ink)}
+.hw-check:hover{border-color:#EBB8D6}
+.hw-check .box{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line2);background:var(--surface);display:flex;align-items:center;justify-content:center;color:transparent;transition:.22s;margin-top:1px}
+.hw-check .box .ic{width:13px;height:13px;stroke-width:3.6}
+.hw-check[aria-checked="true"]{background:var(--magenta-tint);border-color:#EBB8D6}
+.hw-check[aria-checked="true"] .box{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.hw-check[aria-checked="true"] .txt{text-decoration:line-through;text-decoration-color:rgba(214,51,143,.5);color:#A61E6B}
+.hw-mini-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.link-btn{background:none;border:none;color:var(--muted);font-weight:700;font-size:.74rem;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:var(--red)}
+.hw-side{display:flex;flex-direction:column;gap:16px}
+.rubric{padding:22px}
+.rubric h3{font-size:.95rem;margin-bottom:14px;display:flex;gap:9px;align-items:center}
+.rubric h3 .ic{color:var(--magenta)}
+.rubric table{width:100%;border-collapse:collapse;font-size:.8rem}
+.rubric td{padding:9px 6px;border-bottom:1px dashed var(--line2);font-weight:600}
+.rubric td:last-child{text-align:right;font-family:'JetBrains Mono';font-weight:700;color:var(--magenta);white-space:nowrap}
+.rubric tr.total td{border-bottom:none;font-weight:800;padding-top:12px}
+.rubric tr.total td:last-child{color:var(--ink);font-size:1rem}
+.tools-card{padding:20px 22px}
+.tools-card b{font-size:.85rem;display:block;margin-bottom:11px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tool{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:.76rem;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line2);color:var(--ink);background:var(--surface);transition:.2s}
+.tool:hover{border-color:var(--magenta);color:var(--magenta);transform:translateY(-2px)}
+.submit-card{padding:18px 22px;display:flex;gap:13px;align-items:flex-start;background:linear-gradient(140deg,#FDF3F9,var(--magenta-tint));border:1px solid #F3CDE3;border-radius:16px}
+.submit-card .ic{color:var(--magenta);width:23px;height:23px;margin-top:2px}
+.submit-card b{font-size:.85rem;display:block}
+.submit-card p{font-size:.77rem;color:#8E1B5C;font-weight:600}
+.infographic-showcase{padding:30px;background:linear-gradient(160deg,#FFFDFB,#F8F4EA)}
+.ig-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.ig-head h3{font-size:1.05rem;display:flex;gap:10px;align-items:center}
+.ig-head h3 .ic{color:var(--magenta)}
+.ig-head p{font-size:.8rem;color:var(--muted);font-weight:600;max-width:560px}
+.ig-frame{max-width:740px;margin:22px auto 0;border-radius:14px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 70px rgba(90,50,20,.16);background:#fff}
+.ig-frame svg{width:100%;height:auto}
+.ig-caption{text-align:center;font-size:.74rem;color:var(--muted);font-weight:600;margin-top:14px}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line);background:linear-gradient(180deg,#F6F1E5,#F1EADB);padding:52px 0 34px;margin-top:30px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px;margin-bottom:30px}
+.foot-grid h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:12px}
+.foot-grid p,.foot-grid li{font-size:.8rem;color:var(--muted);font-weight:500}
+.foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.foot-grid a{color:var(--blue-deep);text-decoration:none;font-weight:700}
+.foot-grid a:hover{text-decoration:underline}
+.foot-brand{display:flex;gap:11px;align-items:center;margin-bottom:12px}
+.foot-brand svg{width:40px;height:40px}
+.foot-brand b{font-family:'Unbounded';font-size:.85rem}
+.foot-bottom{border-top:1px dashed var(--line2);padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.72rem;color:var(--muted);font-weight:600}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:55;width:48px;height:48px;border-radius:15px;border:none;background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;box-shadow:var(--shadow-blue);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:.3s}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{transform:translateY(-3px)}
+#toasts{position:fixed;right:22px;bottom:84px;z-index:70;display:flex;flex-direction:column;gap:10px;max-width:min(340px,calc(100vw - 44px))}
+.toast{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;box-shadow:0 16px 40px rgba(30,42,90,.2);padding:13px 16px;font-size:.82rem;font-weight:700;animation:toastin .4s cubic-bezier(.2,.7,.2,1)}
+.toast .ic{margin-top:2px;width:18px;height:18px}
+.toast.success{border-left-color:var(--green)}.toast.success .ic{color:var(--green)}
+.toast.info{border-left-color:var(--blue)}.toast.info .ic{color:var(--blue)}
+.toast.warn{border-left-color:var(--amber)}.toast.warn .ic{color:var(--amber-deep)}
+.toast.out{animation:toastout .35s forwards}
+@keyframes toastin{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes toastout{to{opacity:0;transform:translateX(40px)}}
+
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero-visual{min-height:330px;order:-1;margin-top:6px}
+  .plan-strip{grid-template-columns:repeat(3,1fr)}
+  .warm-grid,.tech-grid,.cool-grid,.hw-grid{grid-template-columns:1fr}
+  .tech-left{position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  :root{--nav-h:106px}
+  header{flex-wrap:wrap;height:var(--nav-h);padding:8px 14px;gap:6px;align-content:center}
+  .brand small{display:none}
+  .brand b{font-size:.66rem}
+  nav{order:3;width:100%;margin:0;padding:2px 0}
+  .nav-link{font-size:.76rem;padding:7px 11px}
+  .head-right{margin-left:auto}
+  .sound-btn span{display:none}
+  .sound-btn{padding:8px 11px}
+  section{padding:64px 0}
+  .ex-grid{grid-template-columns:1fr}
+  .plan-strip{grid-template-columns:repeat(2,1fr)}
+  #gameCanvas{aspect-ratio:4/4.1;min-height:340px}
+  .game-hud{gap:10px;padding:13px 14px}
+  .hud-stat b{font-size:1.05rem}
+  .scoreboard b{font-size:1.25rem}
+  .hud-right{margin-left:0;width:100%}
+  .game-legend .hint{margin-left:0;width:100%}
+  .quiz-card{padding:22px 18px}
+  .foot-grid{grid-template-columns:1fr}
+  .ov-card{padding:22px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .blob,.hero-paddle,.hero-ball,.orbit-ring,.orb-chip,.record-card,.play-big::after{animation:none!important}
+  [data-reveal]{transition:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF6B57"/><stop offset="1" stop-color="#D42B1F"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8B36B"/><stop offset="1" stop-color="#C0803D"/>
+    </linearGradient>
+    <radialGradient id="ttBallGrad" cx=".35" cy=".3" r="1">
+      <stop offset="0" stop-color="#FFB066"/><stop offset=".55" stop-color="#FF7A1A"/><stop offset="1" stop-color="#E05E00"/>
+    </radialGradient>
+    <linearGradient id="breathRingGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0FA3A3"/><stop offset="1" stop-color="#1B57D6"/>
+    </linearGradient>
+    <linearGradient id="breathGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFF0F0"/><stop offset="1" stop-color="#7FD9D9"/>
+    </linearGradient>
+    <linearGradient id="quizGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B57D6"/><stop offset="1" stop-color="#D6338F"/>
+    </linearGradient>
+    <symbol id="ttlogo" viewBox="0 0 100 100">
+      <ellipse cx="44" cy="40" rx="30" ry="33" fill="url(#bladeGrad)" stroke="#A81F14" stroke-width="2.5" transform="rotate(-18 44 40)"/>
+      <ellipse cx="44" cy="40" rx="24" ry="27" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" transform="rotate(-18 44 40)"/>
+      <rect x="52" y="66" width="13" height="28" rx="6" fill="url(#woodGrad)" stroke="#9A6428" stroke-width="2" transform="rotate(-32 58 80)"/>
+      <circle cx="80" cy="22" r="13" fill="url(#ttBallGrad)" stroke="#C25400" stroke-width="1.6"/>
+      <path d="M74 14q8 6 9 16" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.6"/>
+      <ellipse cx="76" cy="17" rx="4.5" ry="2.6" fill="#fff" opacity=".55" transform="rotate(-25 76 17)"/>
+    </symbol>
+    <symbol id="ttball" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="url(#ttBallGrad)" stroke="#C25400" stroke-width="2"/>
+      <path d="M28 18q30 24 34 66" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="3"/>
+      <ellipse cx="36" cy="30" rx="15" ry="8" fill="#fff" opacity=".5" transform="rotate(-28 36 30)"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2.2-5C10.5 8.5 11.5 6 12 3z"/><path d="M12 21a3 3 0 0 1-3-3c0-1.4 1.2-2.4 3-4 1.8 1.6 3 2.6 3 4a3 3 0 0 1-3 3z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 12.5h4M9 10.5v4"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h8.5a3 3 0 1 0-3-3"/><path d="M3 12h13.5a3 3 0 1 1-3 3"/><path d="M3 16h6a2.4 2.4 0 1 1-2.4 2.4"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1 1-1 1.9"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14.1" y="5" width="3.4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3.2-6.9L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a8.6 8.6 0 0 1 0 12"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10.5 13.5"/><path d="M18 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.5"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M4 17.5V20h16v-2.5"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.4"/><path d="M9.5 2h5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.3 3 9.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 3.5c0 3.8-4 7-9 11.5z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/><path d="M16.5 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5.5" width="20" height="13" rx="4" fill="currentColor" stroke="none"/><path d="M10 9.3v5.4l4.8-2.7z" fill="#fff" stroke="none"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 8.5l5-5 5 5"/><path d="M4 17.5V20h16v-2.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".7" fill="currentColor"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header id="topbar">
+  <a class="brand" href="#hero" aria-label="На початок заняття">
+    <svg aria-hidden="true"><use href="#ttlogo"/></svg>
+    <span><b>НАСТІЛЬНИЙ ТЕНІС</b><small>Медичний коледж • онлайн</small></span>
+  </a>
+  <nav aria-label="Розділи заняття">
+    <a class="nav-link" href="#warmup" data-target="warmup">Розминка</a>
+    <a class="nav-link" href="#technique" data-target="technique">Техніка</a>
+    <a class="nav-link" href="#game" data-target="game">Гра</a>
+    <a class="nav-link" href="#cooldown" data-target="cooldown">Заминка</a>
+    <a class="nav-link" href="#quiz" data-target="quiz">Тести</a>
+    <a class="nav-link" href="#homework" data-target="homework">Д/З</a>
+  </nav>
+  <div class="head-right">
+    <a class="prog-chip" href="#plan" title="Прогрес заняття">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle class="rbg" cx="14" cy="14" r="11"/><circle class="rfg" id="progressRingFg" cx="14" cy="14" r="11" stroke-dashoffset="69.1"/></svg>
+      <span id="progressText" class="mono">0/6</span>
+    </a>
+    <button class="sound-btn" id="soundBtn" aria-pressed="true" title="Вимкнути / увімкнути весь звук">
+      <svg class="ic" id="icoSoundOn"><use href="#i-vol"/></svg>
+      <svg class="ic" id="icoSoundOff" hidden><use href="#i-mute"/></svg>
+      <span id="soundLabel">Звук: увімк.</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-kicker hero-entr" style="animation-delay:.05s">
+          <span class="chip c-blue"><svg class="ic"><use href="#i-cal"/></svg>Пт, 4 грудня 2026</span>
+          <span class="chip c-orange"><svg class="ic"><use href="#i-users"/></svg>1–2 курс • сестринська справа</span>
+          <span class="chip c-green">Онлайн-заняття № 14</span>
+        </div>
+        <h1 class="hero-entr" style="animation-delay:.15s">Відпрацювання <span class="hl">нападаючого удару</span></h1>
+        <p class="hero-sub hero-entr" style="animation-delay:.25s"><b>Настільний теніс.</b> Розігрійся за відео-прикладом, розбери техніку топспіну по фазах, закріпи навичку в навчальній грі «Топспін-майстер» (сет до 11 очок), відновись у заминці — і перевір себе тестом. Наприкінці — творче домашнє завдання: власна інфографіка.</p>
+        <div class="hero-meta hero-entr" style="animation-delay:.35s">
+          <span class="chip c-gray"><svg class="ic"><use href="#i-timer"/></svg>45 хвилин</span>
+          <span class="chip c-gray"><svg class="ic"><use href="#i-target"/></svg>Форхенд-топспін проти відскоку</span>
+          <span class="chip c-gray"><svg class="ic"><use href="#i-heart"/></svg>Медичний акцент: зап'ястя, лікоть, плече</span>
+        </div>
+        <div class="hero-cta hero-entr" style="animation-delay:.45s">
+          <a class="btn btn-blue" href="#warmup"><svg class="ic"><use href="#i-play"/></svg>Почати заняття</a>
+          <a class="btn btn-ghost" href="#game"><svg class="ic"><use href="#i-gamepad"/></svg>Одразу до гри</a>
+        </div>
+      </div>
+      <div class="hero-visual hero-entr" style="animation-delay:.3s" aria-hidden="true">
+        <div class="orbit-ring"></div>
+        <svg class="hero-paddle" viewBox="0 0 100 100"><use href="#ttlogo"/></svg>
+        <svg class="hero-ball" viewBox="0 0 100 100"><use href="#ttball"/></svg>
+        <div class="orb-chip oc1"><span class="dot" style="background:var(--amber)"></span>Замах</div>
+        <div class="orb-chip oc2"><span class="dot" style="background:var(--green)"></span>Контакт у вищій точці</div>
+        <div class="orb-chip oc3"><span class="dot" style="background:var(--blue)"></span>Повернення у стійку</div>
+        <div class="record-card">
+          <svg class="ic"><use href="#i-trophy"/></svg>
+          <span><small>Рекорд якості у грі</small><b id="heroRecord">—</b></span>
+        </div>
+      </div>
+    </div>
+    <div class="plan hero-entr" id="plan" style="animation-delay:.55s">
+      <div class="plan-title"><svg class="ic"><use href="#i-chev"/></svg>План заняття • виконуй по порядку — прогрес зберігається</div>
+      <div class="plan-strip" id="planStrip"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 WARMUP -->
+<section id="warmup" aria-labelledby="warmupTitle">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="kicker k-orange">01 • Розминка • 8 хв</span>
+      <h2 id="warmupTitle">Розігрій кисті, лікті та ноги — перед грою за столом</h2>
+      <p class="lead">Мета — підняти пульс до <b>100–120 уд/хв</b> і підготувати зап'ястя, передпліччя, плече та гомілковостопи. У настільному тенісі саме дрібні суглоби руки отримують найбільше повторних навантажень.</p>
+    </div>
+    <div class="warm-grid">
+      <div data-reveal>
+        <a class="video-card card" href="https://www.youtube.com/results?search_query=table+tennis+warm+up+routine+розминка+настільний+теніс" target="_blank" rel="noopener" aria-label="Відео-приклад розминки з настільного тенісу на YouTube (нова вкладка)">
+          <div class="video-poster">
+            <span class="yt-badge"><svg class="ic"><use href="#i-yt"/></svg>YouTube • приклад</span>
+            <span class="dur-badge">≈ 8 хв</span>
+            <canvas class="mini-canvas" data-pose="run1" width="120" height="120" aria-hidden="true"></canvas>
+            <canvas class="mini-canvas" data-pose="armsUp" width="120" height="120" aria-hidden="true"></canvas>
+            <canvas class="mini-canvas" data-pose="ttHit" data-paddle="1" width="120" height="120" aria-hidden="true"></canvas>
+            <span class="play-big"><svg class="ic"><use href="#i-play"/></svg></span>
+          </div>
+          <div class="video-foot">
+            <span><b>Розминка тенісиста перед столом</b><small>Виконуй вправи за відео у власному темпі</small></span>
+            <span class="go">Дивитись<svg class="ic"><use href="#i-ext"/></svg></span>
+          </div>
+        </a>
+        <p class="warm-note"><svg class="ic"><use href="#i-info"/></svg>Відео відкриється на YouTube у новій вкладці — це зовнішній відео-приклад. Якщо місця мало, виконуй комплекс праворуч без відео ( ракетка не потрібна).</p>
+        <div class="warm-bottom">
+          <div class="card pulse-card">
+            <h3><svg class="ic"><use href="#i-heart"/></svg>Контроль ЧСС — як на практиці з медсестринства</h3>
+            <p>Знайди пульс на променевій артерії, порахуй удари за <b>10 секунд</b> і введи число — помножимо на 6.</p>
+            <div class="pulse-row">
+              <input type="number" id="pulseInput" min="5" max="40" inputmode="numeric" placeholder="напр. 18" aria-label="Пульс за 10 секунд">
+              <button class="btn btn-sm btn-orange" id="pulseBtn" type="button">× 6 = ЧСС</button>
+            </div>
+            <div class="pulse-result" id="pulseResult" aria-live="polite"></div>
+            <div class="zonebar" aria-hidden="true"></div>
+            <div class="zonebar-labels"><span>60</span><span>розминка 100–120</span><span>основна 130–160</span><span>180+</span></div>
+          </div>
+        </div>
+      </div>
+      <div data-reveal style="--d:.12s">
+        <div class="ex-grid" id="exGrid"></div>
+        <div class="warm-bottom">
+          <div class="card done-card">
+            <p><b>Виконав(-ла) всі 6 вправ і пульс у зоні 100–120?</b> Познач етап — він зарахується у план заняття.</p>
+            <button class="btn btn-green" id="warmupDoneBtn" type="button"><svg class="ic"><use href="#i-check"/></svg>Розминку виконано</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 TECHNIQUE -->
+<section id="technique" aria-labelledby="techTitle">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="kicker k-blue">02 • Теорія техніки • 7 хв</span>
+      <h2 id="techTitle">П'ять фаз нападаючого удару (форхенд-топспін)</h2>
+      <p class="lead">Клацай на фази — гравець на схемі покаже позу з ракеткою. Переглянь усі п'ять, щоб зарахувати етап. Кожна фаза має «медичний акцент»: що берегти та чому.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-left" data-reveal>
+        <div class="card tech-stage">
+          <canvas id="techCanvas" aria-label="Схема гравця з ракеткою, що демонструє фазу нападаючого удару">Схема техніки нападаючого удару</canvas>
+          <div class="tech-stage-bar">
+            <span class="lbl"><svg class="ic"><use href="#i-target"/></svg><span id="techStageLbl">Фаза 1 — Стійка</span></span>
+            <button class="btn btn-sm btn-ghost" id="autoBtn" type="button" aria-pressed="false"><svg class="ic"><use href="#i-play"/></svg>Автопоказ</button>
+          </div>
+        </div>
+        <div class="card tech-info" id="techInfo"></div>
+      </div>
+      <div data-reveal style="--d:.12s">
+        <div class="tech-prog"><div class="bar"><i id="techProgFill"></i></div><span id="techProgText">Переглянуто 0/5</span></div>
+        <div class="phase-list" id="phaseList"></div>
+        <a class="card yt-mini" href="https://www.youtube.com/results?search_query=forehand+topspin+table+tennis+slow+motion+technique" target="_blank" rel="noopener">
+          <svg class="ic"><use href="#i-yt"/></svg>
+          <span><b>Форхенд-топспін у сповільненні</b><small>Додатковий відео-приклад на YouTube</small></span>
+          <span class="go">Дивитись<svg class="ic"><use href="#i-ext"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 GAME -->
+<section id="game" aria-labelledby="gameTitle">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="kicker k-green">03 • Навчальна гра • 15 хв</span>
+      <h2 id="gameTitle">«Топспін-майстер»: зіграй сет до 11 очок</h2>
+      <p class="lead">Суперник подає, м'яч відскакує від твоєї половини столу. Три фази на кожен м'яч: <b style="color:var(--amber-deep)">замах</b> → <b style="color:#157A3B">удар у вищій точці відскоку</b> → <b style="color:var(--blue-deep)">повернення у стійку</b>. Тисни <b>Пробіл</b> або тапай у кольоровій зоні. Ідеальний удар із замахом = віннер. Ралі прискорюється!</p>
+    </div>
+    <div class="game-shell" data-reveal>
+      <div class="game-hud">
+        <div class="scoreboard" aria-label="Рахунок сету">
+          <span class="sb-side sb-you"><span class="sb-name">Ти</span><b id="sbYou">0</b></span>
+          <span class="sb-colon">:</span>
+          <span class="sb-side sb-opp"><span class="sb-name">Суперник</span><b id="sbOpp">0</b></span>
+        </div>
+        <div class="hud-stat"><small>Якість техніки</small><b class="score" id="hudScore">0</b></div>
+        <div class="hud-stat"><small>Рекорд</small><b id="hudBest">0</b></div>
+        <div class="hud-rally" id="hudRally" hidden><svg class="ic"><use href="#i-zap"/></svg>ралі ×<span id="rallyVal">2</span></div>
+        <div class="hud-right">
+          <div class="diff-seg" role="group" aria-label="Складність гри">
+            <button class="diff-btn" data-diff="easy" aria-pressed="true" type="button" title="Широкі зони, повільні подачі">Легкий</button>
+            <button class="diff-btn" data-diff="medium" aria-pressed="false" type="button" title="Середні зони та швидкість">Середній</button>
+            <button class="diff-btn" data-diff="hard" aria-pressed="false" type="button" title="Вузькі зони, швидкі подачі, позиції «плавають»">Складний</button>
+          </div>
+          <button class="icon-btn" id="pauseBtn" type="button" title="Пауза (P)"><svg class="ic"><use href="#i-pause"/></svg></button>
+          <button class="icon-btn" id="restartBtn" type="button" title="Новий сет (R)"><svg class="ic"><use href="#i-restart"/></svg></button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" aria-label="Ігрове поле: стіл для настільного тенісу, гравець виконує нападаючий удар">Гра «Топспін-майстер»</canvas>
+        <div class="game-overlay" id="ovIdle">
+          <div class="ov-card">
+            <h3>Топспін-майстер 🏓</h3>
+            <p>Один тап — одна фаза. Цілься в центр зони. Без замаху віннер неможливий — техніка вирішує!</p>
+            <div class="howto">
+              <div><span class="zdot" style="background:var(--amber)"></span><b>1 · Замах</b>&nbsp;— жовта зона: ракетка назад-вниз, поворот тулуба</div>
+              <div><span class="zdot" style="background:var(--green)"></span><b>2 · Удар</b>&nbsp;— зелена зона: вища точка відскоку, закрита ракетка</div>
+              <div><span class="zdot" style="background:var(--blue)"></span><b>3 · Повернення</b>&nbsp;— синя зона: знову у стійку. Вдале повернення сповільнює наступну подачу!</div>
+            </div>
+            <div class="set-note">Сет до 11 очок • Ідеальний удар = віннер • Хиба = очко супернику • Ралі прискорює гру</div>
+            <button class="btn btn-blue" id="btnStart" type="button"><svg class="ic"><use href="#i-play"/></svg>Почати сет</button>
+            <div class="kbd-hint"><kbd>Пробіл</kbd> / тап — дія · <kbd>P</kbd> — пауза · <kbd>R</kbd> — новий сет</div>
+          </div>
+        </div>
+        <div class="game-overlay" id="ovPause" hidden>
+          <div class="ov-card">
+            <h3>Пауза</h3>
+            <p>Переведи подих і витри долоню. Гра продовжиться з того самого моменту.</p>
+            <button class="btn btn-blue" id="btnResume" type="button"><svg class="ic"><use href="#i-play"/></svg>Продовжити</button>
+          </div>
+        </div>
+        <div class="game-overlay" id="ovEnd" hidden>
+          <div class="ov-card">
+            <div class="end-medal" id="endMedalWrap"><svg class="ic"><use href="#i-trophy"/></svg></div>
+            <h3 id="endRank">Перемога у сеті!</h3>
+            <div class="end-score" id="endScore">11 : 7</div>
+            <div class="end-avg" id="endAvg">якість техніки: 0</div>
+            <div class="end-stats">
+              <span class="chip c-green">Віннери: <b id="endWinners">0</b></span>
+              <span class="chip c-red">У сітку: <b id="endNets">0</b></span>
+              <span class="chip c-amber">Аут: <b id="endOuts">0</b></span>
+              <span class="chip c-gray">Пропуски: <b id="endSkips">0</b></span>
+            </div>
+            <div class="end-advice" id="endAdvice"></div>
+            <div class="ov-btns">
+              <button class="btn btn-blue" id="btnAgain" type="button"><svg class="ic"><use href="#i-restart"/></svg>Ще сет</button>
+              <button class="btn btn-ghost" id="btnChange" type="button">Змінити складність</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="game-foot">
+        <button class="btn btn-amber" id="actionBtn" type="button"><svg class="ic"><use href="#i-play"/></svg><span id="actionLabel">Почати гру</span></button>
+        <div class="game-legend">
+          <span class="lg"><span class="zdot" style="background:var(--amber)"></span>Замах</span>
+          <span class="lg"><span class="zdot" style="background:var(--green)"></span>Удар</span>
+          <span class="lg"><span class="zdot" style="background:var(--blue)"></span>Повернення</span>
+          <span class="hint">«Ідеально» — центр зони. Віннер лише після справжнього замаху!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COOLDOWN -->
+<section id="cooldown" aria-labelledby="coolTitle">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="kicker k-teal">04 • Заминка • 5 хв</span>
+      <h2 id="coolTitle">Відновлення: дихання та стретчинг передпліччя</h2>
+      <p class="lead">Після швидкої гри за столом не сідай одразу. Виконай дихальний тренажер (4 цикли) і м'який стретчинг — це знизить ЧСС і зніме напругу з кисті, ліктя та плеча.</p>
+    </div>
+    <div class="cool-grid">
+      <div class="card breath-card" id="breathCard" data-reveal>
+        <h3>Дихальний тренажер «4 · 2 · 6»</h3>
+        <div class="sub">Вдих носом 4 с → пауза 2 с → повільний видих 6 с</div>
+        <div class="breath-stage">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <circle class="ring-bg" cx="130" cy="130" r="118"/>
+            <circle class="ring-prog" id="breathRing" cx="130" cy="130" r="118"/>
+            <g id="breathG">
+              <circle cx="130" cy="130" r="66" fill="url(#breathGrad)" opacity=".85"/>
+              <circle cx="130" cy="130" r="66" fill="none" stroke="#0FA3A3" stroke-width="2.5" opacity=".6"/>
+              <circle cx="130" cy="130" r="80" fill="none" stroke="#0FA3A3" stroke-width="1.4" stroke-dasharray="3 9" opacity=".55"/>
+            </g>
+          </svg>
+          <div class="breath-center">
+            <div id="breathPhase">Готово?</div>
+            <div id="breathCount">48 с</div>
+            <div id="breathCycle">Цикл 0 / 4</div>
+          </div>
+        </div>
+        <div class="breath-btns">
+          <button class="btn btn-teal" id="breathBtn" type="button"><svg class="ic"><use href="#i-play"/></svg><span id="breathBtnLabel">Почати дихання</span></button>
+          <button class="btn btn-ghost btn-sm" id="breathReset" type="button" title="Скинути тренажер"><svg class="ic"><use href="#i-restart"/></svg></button>
+        </div>
+      </div>
+      <div data-reveal style="--d:.12s">
+        <div class="stretch-list" id="stretchList"></div>
+        <div class="recovery-note">
+          <svg class="ic"><use href="#i-heart"/></svg>
+          <span><b>Орієнтир відновлення</b><p>Через 3–5 хв після заняття ЧСС має повернутися до ≤ 100–110 уд/хв. Струси кистями, розітри передпліччя. Якщо німіють пальці або болить лікоть — повідоми викладача.</p></span>
+        </div>
+        <div class="cool-done">
+          <button class="btn btn-green" id="cooldownDoneBtn" type="button"><svg class="ic"><use href="#i-check"/></svg>Заминку виконано</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 QUIZ -->
+<section id="quiz" aria-labelledby="quizTitle">
+  <div class="container">
+    <div class="sec-head" data-reveal style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="kicker k-blue">05 • Самоперевірка • 6 хв</span>
+      <h2 id="quizTitle">Тест: техніка топспіну, правила, безпека</h2>
+      <p class="lead">8 запитань. Зараховано від 70% (6 правильних). Клавіші <b>1–4</b> теж працюють. Пояснення з'являється одразу після відповіді.</p>
+    </div>
+    <div class="quiz-wrap" data-reveal>
+      <div class="quiz-top">
+        <span class="qcount" id="quizCount">Питання 1/8</span>
+        <div class="bar"><i id="quizBarFill"></i></div>
+        <span class="chip c-blue" id="quizBest">Рекорд: —</span>
+      </div>
+      <div class="card quiz-card" id="quizBox" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 HOMEWORK -->
+<section id="homework" aria-labelledby="hwTitle">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="kicker k-magenta">06 • Домашнє завдання • 4 хв інструктажу</span>
+      <h2 id="hwTitle">Створи власну інфографіку</h2>
+      <p class="lead">Обов'язкова творча робота: інфографіка <b>«Нападаючий удар у настільному тенісі: техніка та профілактика травм»</b>. Нижче — чекліст вимог, критерії оцінювання і зразок-орієнтир, який можна завантажити.</p>
+    </div>
+    <div class="hw-grid">
+      <div class="card hw-task" data-reveal>
+        <div class="badges">
+          <span class="chip c-magenta"><svg class="ic"><use href="#i-cal"/></svg>До наступного заняття • чт, 10.12</span>
+          <span class="chip c-gray">Формат: PDF / PNG / JPG або посилання</span>
+          <span class="chip c-amber">Максимум 12 балів</span>
+        </div>
+        <h3>Інфографіка «Нападаючий удар: техніка та профілактика травм»</h3>
+        <p>Поясни тему так, щоб її зрозумів першокурсник: фази топспіну, типові помилки та медичний блок (зап'ястя, «тенісний лікоть»). <b>Копіювати зразок заборонено</b> — структура може бути схожою, зміст і дизайн мають бути власними.</p>
+        <div class="hw-prog"><div class="bar"><i id="hwProgFill"></i></div><span id="hwProgText">0/6 вимог</span></div>
+        <ul class="hw-list" id="hwList"></ul>
+        <div class="hw-mini-actions">
+          <span class="chip c-magenta" id="hwStatus">Виконуй вимоги по черзі</span>
+          <button class="link-btn" id="hwResetBtn" type="button">скинути позначки</button>
+        </div>
+      </div>
+      <div class="hw-side" data-reveal style="--d:.12s">
+        <div class="card rubric">
+          <h3><svg class="ic"><use href="#i-star"/></svg>Критерії оцінювання</h3>
+          <table>
+            <tr><td>Повнота змісту: 5 фаз, помилки, профілактика</td><td>4 бали</td></tr>
+            <tr><td>Візуальна структура та читабельність</td><td>3 бали</td></tr>
+            <tr><td>Грамотність і термінологія настільного тенісу</td><td>2 бали</td></tr>
+            <tr><td>Креативність і власний дизайн</td><td>3 бали</td></tr>
+            <tr class="total"><td>Разом</td><td>12 балів</td></tr>
+          </table>
+        </div>
+        <div class="card tools-card">
+          <b>Зручні інструменти (безкоштовні):</b>
+          <div class="tools">
+            <a class="tool" href="https://www.canva.com/" target="_blank" rel="noopener">Canva<svg class="ic"><use href="#i-ext"/></svg></a>
+            <a class="tool" href="https://genially.com/" target="_blank" rel="noopener">Genially<svg class="ic"><use href="#i-ext"/></svg></a>
+            <a class="tool" href="https://www.figma.com/" target="_blank" rel="noopener">Figma<svg class="ic"><use href="#i-ext"/></svg></a>
+            <span class="tool" style="cursor:default">PowerPoint</span>
+          </div>
+        </div>
+        <div class="submit-card">
+          <svg class="ic"><use href="#i-upload"/></svg>
+          <span><b>Як здати роботу</b><p>Підпиши файл: Прізвище_група_інфографіка. Надішли у чат групи або на пошту викладача до 20:00 середи, 9.12.</p></span>
+        </div>
+      </div>
+    </div>
+    <div class="card infographic-showcase" data-reveal>
+      <div class="ig-head">
+        <div>
+          <h3><svg class="ic"><use href="#i-pencil"/></svg>Зразок інфографіки — орієнтир структури</h3>
+          <p>Так може виглядати готова робота: фази → помилки → профілактика → пульсові зони. Завантаж SVG, щоб розглянути будову макета, і зроби власну версію.</p>
+        </div>
+        <button class="btn btn-blue" id="downloadInfoBtn" type="button"><svg class="ic"><use href="#i-dl"/></svg>Завантажити SVG</button>
+      </div>
+      <div class="ig-frame" id="infographicWrap"></div>
+      <div class="ig-caption">Зразок згенеровано для цього заняття • використання як шаблон — лише для структури, не для копіювання</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><svg aria-hidden="true"><use href="#ttlogo"/></svg><b>НАСТІЛЬНИЙ ТЕНІС • МЕДКОЛЕДЖ</b></div>
+        <p>Онлайн-заняття «Відпрацювання нападаючого удару». Настільний теніс — модуль спортивних ігор. Викладач фізичної культури медичного фахового коледжу.</p>
+      </div>
+      <div>
+        <h4>Розділи заняття</h4>
+        <ul>
+          <li><a href="#warmup">01 · Розминка + відео</a></li>
+          <li><a href="#technique">02 · Техніка топспіну</a></li>
+          <li><a href="#game">03 · Гра «Топспін-майстер»</a></li>
+          <li><a href="#cooldown">04 · Заминка</a></li>
+          <li><a href="#quiz">05 · Тест самоперевірки</a></li>
+          <li><a href="#homework">06 · Д/З: інфографіка</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Безпека</h4>
+        <p>Матеріали мають навчальний характер. Виконуй вправи у вільному просторі, у спортивному взутті з нековзкою підошвою. За наявності протипоказань або болю в зап'ясті/лікті — припини навантаження та повідом викладача / звернися до лікаря.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 • Створено для онлайн-заняття з фізичної культури</span>
+      <span>Прогрес, рекорди та чекліст зберігаються у твоєму браузері</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" title="Нагору" aria-label="Прокрутити нагору"><svg class="ic"><use href="#i-up"/></svg></button>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript><div style="position:fixed;inset:auto 0 0 0;background:#E23A2E;color:#fff;padding:14px;text-align:center;font-weight:700;z-index:99">Для гри, тестів та тренажерів увімкни JavaScript.</div></noscript>
+
+<script>
+"use strict";
+const h=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eoc=t=>1-Math.pow(1-t,3);
+const eoq=t=>1-(1-t)*(1-t);
+const rand=(a,b)=>a+Math.random()*(b-a);
+const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+const ic=(n)=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const store={
+  get(k,d){try{const v=localStorage.getItem("ttLesson."+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem("ttLesson."+k,JSON.stringify(v));}catch(e){}}
+};
+
+/* ---------- audio ---------- */
+const AudioFX=(()=>{
+  let ctx=null,master=null,enabled=store.get("sound",true);
+  function ensure(){
+    if(!ctx){try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();master=ctx.createGain();master.gain.value=enabled?0.5:0;master.connect(ctx.destination);}catch(e){}}
+    if(ctx&&ctx.state==="suspended")ctx.resume().catch(()=>{});
+  }
+  function tone(f,dur,type,gain,delay,slide){
+    if(!enabled)return;ensure();if(!ctx)return;
+    const t=ctx.currentTime+(delay||0),o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type||"sine";o.frequency.setValueAtTime(f,t);
+    if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+dur);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(gain||0.1,t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
+  }
+  function noise(dur,gain,delay,freq){
+    if(!enabled)return;ensure();if(!ctx)return;
+    const t=ctx.currentTime+(delay||0),len=Math.max(1,Math.floor(ctx.sampleRate*dur)),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+    const src=ctx.createBufferSource();src.buffer=buf;
+    const f=ctx.createBiquadFilter();f.type="bandpass";f.frequency.value=freq||1200;f.Q.value=1;
+    const g=ctx.createGain();g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    src.connect(f);f.connect(g);g.connect(master);src.start(t);
+  }
+  return {
+    get enabled(){return enabled;},
+    unlock(){ensure();},
+    toggle(){enabled=!enabled;store.set("sound",enabled);if(master)master.gain.value=enabled?0.5:0;if(enabled){ensure();tone(660,0.12,"sine",0.09);}return enabled;},
+    whistle(){tone(2300,0.14,"square",0.05,0,-120);tone(2300,0.28,"square",0.05,0.2,-160);},
+    beep(){tone(880,0.09,"square",0.05);},
+    go(){tone(1320,0.2,"square",0.06);},
+    tok(){tone(950,0.045,"triangle",0.12,0,-250);noise(0.03,0.06,0,2400);},
+    pok(p){tone(1500,0.06,"triangle",0.16+p*0.08,0,-600);noise(0.05,0.14+p*0.08,0,2000);},
+    net(){tone(200,0.16,"sawtooth",0.08,0,-80);noise(0.12,0.08,0,500);},
+    zonePerfect(){tone(990,0.1,"sine",0.09);tone(1320,0.12,"sine",0.07,0.06);},
+    zoneGood(){tone(660,0.1,"sine",0.08);},
+    miss(){tone(170,0.24,"sawtooth",0.07,0,-70);},
+    point(){[660,880,1100].forEach((f,i)=>tone(f,0.13,"sine",0.09,i*0.07));},
+    lost(){tone(240,0.2,"square",0.05);tone(190,0.24,"square",0.05,0.12);},
+    perfect(){[660,880,1320].forEach((f,i)=>tone(f,0.15,"sine",0.09,i*0.07));},
+    fanfare(){[523,659,784,1046].forEach((f,i)=>tone(f,0.24,"triangle",0.09,i*0.12));},
+    correct(){tone(740,0.12,"sine",0.09);tone(988,0.17,"sine",0.09,0.09);},
+    wrong(){tone(220,0.18,"square",0.055);tone(175,0.22,"square",0.055,0.11);},
+    chime(k){tone(k==="in"?660:k==="out"?440:550,0.3,"sine",0.055);}
+  };
+})();
+document.addEventListener("pointerdown",()=>AudioFX.unlock(),{once:true});
+
+/* ---------- toasts ---------- */
+function toast(msg,type){
+  const box=h("toasts");if(box.children.length>=3)box.removeChild(box.firstChild);
+  const t=document.createElement("div");t.className="toast "+(type||"info");
+  t.innerHTML=ic(type==="success"?"check":"info")+"<span>"+msg+"</span>";
+  box.appendChild(t);
+  setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),380);},3400);
+}
+
+/* ---------- progress ---------- */
+const STEPS=[
+  {id:"warmup",n:"01",t:"Розминка",m:"8 хв",icon:"flame"},
+  {id:"technique",n:"02",t:"Техніка топспіну",m:"7 хв",icon:"book"},
+  {id:"game",n:"03",t:"Гра: сет до 11",m:"15 хв",icon:"gamepad"},
+  {id:"cooldown",n:"04",t:"Заминка",m:"5 хв",icon:"wind"},
+  {id:"quiz",n:"05",t:"Самоперевірка",m:"6 хв",icon:"quiz"},
+  {id:"homework",n:"06",t:"Д/З: інфографіка",m:"4 хв",icon:"pencil"}
+];
+let progress=store.get("progress",{});
+function renderPlan(){
+  h("planStrip").innerHTML=STEPS.map(s=>
+    '<a class="plan-item'+(progress[s.id]?" done":"")+'" href="#'+s.id+'" id="plan-'+s.id+'">'+
+    '<span class="pnum">'+s.n+'</span>'+ic(s.icon)+'<b>'+s.t+'</b><small>'+s.m+'</small>'+
+    '<span class="pstat">'+ic("check")+'</span></a>').join("");
+}
+function renderProgress(){
+  const n=STEPS.filter(s=>progress[s.id]).length;
+  h("progressText").textContent=n+"/6";
+  h("progressRingFg").style.strokeDashoffset=(69.1*(1-n/6)).toFixed(1);
+  STEPS.forEach(s=>{const el=h("plan-"+s.id);if(el)el.classList.toggle("done",!!progress[s.id]);});
+  const wb=h("warmupDoneBtn"),cb=h("cooldownDoneBtn");
+  if(progress.warmup){wb.disabled=true;wb.innerHTML=ic("check")+"Зараховано ✓";}
+  if(progress.cooldown){cb.disabled=true;cb.innerHTML=ic("check")+"Зараховано ✓";}
+  if(n===6)toast("Все заняття виконано! Ти — молодець 🏓","success");
+}
+function completeStep(id){
+  if(progress[id])return;
+  progress[id]=true;store.set("progress",progress);
+  renderProgress();
+  const s=STEPS.find(x=>x.id===id);
+  toast("Етап «"+s.t+"» зараховано!","success");
+  AudioFX.perfect();
+}
+
+/* ---------- poses (table tennis, paddle in near hand) ---------- */
+const POSES={
+  idle:{lean:3,py:0,pa:0,aN:[10,14],aF:[-8,-12],lN:[4,-3],lF:[-4,3]},
+  run1:{lean:16,py:3,pa:0,aN:[-38,-60],aF:[42,22],lN:[40,10],lF:[-28,-48]},
+  run2:{lean:16,py:5,pa:0,aN:[36,18],aF:[-34,-52],lN:[22,-42],lF:[48,26]},
+  armsUp:{lean:0,py:0,pa:0,aN:[162,172],aF:[-162,-172],lN:[4,-3],lF:[-4,3]},
+  twist:{lean:5,py:0,pa:0,aN:[86,80],aF:[-86,-80],lN:[4,-3],lF:[-4,3]},
+  lunge:{lean:10,py:8,pa:0,aN:[40,86],aF:[30,78],lN:[52,18],lF:[-38,-20]},
+  tuck:{lean:8,py:-24,pa:0,aN:[118,142],aF:[104,130],lN:[58,-88],lF:[46,-80]},
+  wrist:{lean:6,py:2,pa:0,aN:[64,96],aF:[56,88],lN:[10,-14],lF:[-8,-10]},
+  ttStance:{lean:16,py:4,pa:-15,aN:[52,86],aF:[-24,-14],lN:[24,-32],lF:[-18,-26]},
+  ttBack:{lean:24,py:6,pa:25,aN:[-34,-64],aF:[30,50],lN:[28,-36],lF:[-20,-28]},
+  ttHit:{lean:8,py:2,pa:-40,aN:[78,120],aF:[-30,-20],lN:[18,-24],lF:[-12,-18]},
+  ttFollow:{lean:-4,py:2,pa:-70,aN:[120,168],aF:[-20,-10],lN:[18,-24],lF:[-12,-18]},
+  ttServe:{lean:10,py:3,pa:-30,aN:[70,110],aF:[-26,-16],lN:[20,-26],lF:[-14,-20]},
+  ttLunge:{lean:30,py:8,pa:-5,aN:[64,96],aF:[-40,-30],lN:[45,-20],lF:[-35,-40]}
+};
+const clonePose=p=>({lean:p.lean,py:p.py,pa:p.pa||0,aN:p.aN.slice(),aF:p.aF.slice(),lN:p.lN.slice(),lF:p.lF.slice()});
+function mixPose(a,b,t){
+  const r={lean:lerp(a.lean,b.lean,t),py:lerp(a.py,b.py,t),pa:lerp(a.pa||0,b.pa||0,t)};
+  ["aN","aF","lN","lF"].forEach(k=>{r[k]=[lerp(a[k][0],b[k][0],t),lerp(a[k][1],b[k][1],t)];});
+  return r;
+}
+function joints(p){
+  const R=d=>d*Math.PI/180;
+  const P={x:0,y:-44+p.py};
+  const S={x:P.x+Math.sin(R(p.lean))*30,y:P.y-Math.cos(R(p.lean))*30};
+  const H={x:S.x+Math.sin(R(p.lean))*11,y:S.y-Math.cos(R(p.lean))*11};
+  const limb=(o,a1,l1,a2,l2)=>{
+    const m={x:o.x+Math.sin(R(a1))*l1,y:o.y+Math.cos(R(a1))*l1};
+    return [m,{x:m.x+Math.sin(R(a2))*l2,y:m.y+Math.cos(R(a2))*l2}];
+  };
+  const [kN,ankN]=limb(P,p.lN[0],22,p.lN[1],22);
+  const [kF,ankF]=limb(P,p.lF[0],22,p.lF[1],22);
+  const [eN,wN]=limb(S,p.aN[0],16,p.aN[1],15);
+  const [eF,wF]=limb(S,p.aF[0],16,p.aF[1],15);
+  return {P,S,H,kN,ankN,kF,ankF,eN,wN,eF,wF};
+}
+function drawPaddle(ctx,w,pa,s,col){
+  const R=(pa-90)*Math.PI/180;
+  const hx=w.x+Math.cos(R)*7*s,hy=w.y+Math.sin(R)*7*s;
+  const bx=w.x+Math.cos(R)*14*s,by=w.y+Math.sin(R)*14*s;
+  ctx.strokeStyle="#C0803D";ctx.lineWidth=3.4*s;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(w.x,w.y);ctx.lineTo(hx,hy);ctx.stroke();
+  ctx.save();ctx.translate(bx,by);ctx.rotate(R+Math.PI/2);
+  ctx.fillStyle=col||"#E23A2E";
+  ctx.beginPath();ctx.ellipse(0,0,7.6*s,8.8*s,0,0,7);ctx.fill();
+  ctx.strokeStyle=col?"#141B3D":"#A81F14";ctx.lineWidth=1.2*s;ctx.stroke();
+  ctx.restore();
+}
+function drawAthlete(ctx,pose,o){
+  const j=joints(pose),s=o.s,f=o.facing||1;
+  const skin=o.skin||"#E8B08A",skinD=o.skinD||"#C9925F",jersey=o.jersey||"#1B57D6",jerseyD=o.jerseyD||"#123C9E",
+        shorts=o.shorts||"#FFFFFF",shortsD=o.shortsD||"#E4E7F2",hair=o.hair||"#2E2A26";
+  ctx.save();ctx.translate(o.x,o.y);ctx.scale(f*s,s);ctx.globalAlpha*=(o.alpha==null?1:o.alpha);
+  ctx.lineCap="round";
+  const L=(a,b,w,c)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};
+  const D=(p,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();};
+  const mid=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t)});
+  L(j.S,j.eF,7,jerseyD);L(j.eF,j.wF,6,skinD);
+  L(j.P,j.kF,8,skinD);L(j.kF,j.ankF,7,skinD);D(j.kF,4,"#131B3E");
+  L(j.ankF,{x:j.ankF.x+5.5,y:j.ankF.y},5.6,"#D8DCE8");
+  L(j.P,j.S,13,jersey);
+  L(j.P,j.kN,8,skin);L(j.kN,j.ankN,7,skin);D(j.kN,4,"#1E2A5E");
+  L(j.ankN,{x:j.ankN.x+5.5,y:j.ankN.y},5.6,"#FFFFFF");
+  L(j.P,mid(j.P,j.kF,0.38),10,shortsD);L(j.P,mid(j.P,j.kN,0.42),10,shorts);
+  if(o.number&&s>1.15){ctx.fillStyle="#fff";ctx.font="700 8px Manrope,sans-serif";ctx.textAlign="center";
+    ctx.fillText(o.number,(j.P.x+j.S.x)/2+2.5,(j.P.y+j.S.y)/2+2);}
+  D(j.H,8.5,skin);
+  ctx.fillStyle=hair;ctx.beginPath();ctx.arc(j.H.x,j.H.y,8.6,Math.PI,2*Math.PI);ctx.fill();
+  D({x:j.H.x+4.2,y:j.H.y+0.5},1.1,"#1E2433");
+  L(j.S,j.eN,7,jersey);L(j.eN,j.wN,6,skin);D(j.wN,3.4,skin);
+  if(o.paddle)drawPaddle(ctx,j.wN,(pose.pa||0)*f,1,o.paddleCol);
+  ctx.restore();
+  const W=p=>({x:o.x+f*s*p.x,y:o.y+s*p.y});
+  return {P:W(j.P),S:W(j.S),H:W(j.H),wN:W(j.wN),wF:W(j.wF),ankN:W(j.ankN),ankF:W(j.ankF)};
+}
+function drawTTBall(ctx,x,y,r,rot){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);
+  const g=ctx.createRadialGradient(-r*0.35,-r*0.4,r*0.15,0,0,r);
+  g.addColorStop(0,"#FFB066");g.addColorStop(0.55,"#FF7A1A");g.addColorStop(1,"#E05E00");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=Math.max(1,r*0.14);
+  ctx.beginPath();ctx.moveTo(-r*0.45,-r*0.7);ctx.quadraticCurveTo(r*0.35,0,r*0.4,r*0.75);ctx.stroke();
+  ctx.strokeStyle="#C25400";ctx.lineWidth=Math.max(1,r*0.08);
+  ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.5)";
+  ctx.beginPath();ctx.ellipse(-r*0.3,-r*0.4,r*0.32,r*0.18,-0.5,0,7);ctx.fill();
+  ctx.restore();
+}
+function fitCanvas(c){
+  const r=c.getBoundingClientRect();if(r.width<2)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);
+  c._w=r.width;c._h=r.height;
+  c.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+}
+
+/* ---------- warmup ---------- */
+const EXERCISES=[
+  {pose:"run1",n:"01",t:"Біг на місці та приставні кроки",dose:"60 с",tag:"ЧСС 90–100",why:"Розігрів і підготовка ніг до переміщень уздовж столу."},
+  {pose:"armsUp",n:"02",t:"Оберти плечима та руками",dose:"10+10",tag:"Плечовий пояс",why:"Готує плече до махових рухів під час топспіну."},
+  {pose:"wrist",n:"03",t:"Кола кистями, стискання-розтискання пальців",dose:"40 с",tag:"Зап'ястя",why:"Ключова профілактика перевантаження кисті та передпліччя."},
+  {pose:"twist",n:"04",t:"Повороти тулуба з імітацією замаху",dose:"8+8",tag:"Косі м'язи",why:"Удар починається з повороту тулуба — розігрій його."},
+  {pose:"lunge",n:"05",t:"Напівприсідання та випади",dose:"10+8",tag:"Ноги, коліна",why:"Стійка тенісиста — зігнуті ноги; готуємо квадрицепси."},
+  {pose:"ttHit",paddle:1,n:"06",t:"«Тіньова гра»: імітація форхенду",dose:"15 разів",tag:"Координація",why:"Без м'яча: стійка → замах → удар → повернення. Плавний темп."}
+];
+h("exGrid").innerHTML=EXERCISES.map(e=>
+  '<div class="card ex-card"><canvas class="mini-canvas" data-pose="'+e.pose+'"'+(e.paddle?' data-paddle="1"':'')+' width="72" height="72" aria-hidden="true"></canvas>'+
+  '<div><span class="exn">ВПРАВА '+e.n+'</span><b>'+e.t+'</b>'+
+  '<div class="chips"><span class="chip c-orange">'+e.dose+'</span><span class="chip c-blue">'+e.tag+'</span></div>'+
+  '<p>'+e.why+'</p></div></div>').join("");
+function renderMinis(){
+  document.querySelectorAll("canvas.mini-canvas").forEach(c=>{
+    fitCanvas(c);const ctx=c.getContext("2d"),W=c._w||72,H=c._h||72;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle="rgba(30,42,90,.12)";
+    ctx.beginPath();ctx.ellipse(W/2,H*0.9,W*0.26,H*0.05,0,0,7);ctx.fill();
+    drawAthlete(ctx,POSES[c.dataset.pose]||POSES.idle,{x:W/2,y:H*0.9,s:H/130,paddle:c.dataset.paddle==="1"});
+  });
+}
+h("warmupDoneBtn").addEventListener("click",()=>completeStep("warmup"));
+h("pulseBtn").addEventListener("click",()=>{
+  const v=parseFloat(h("pulseInput").value),out=h("pulseResult");
+  if(!isFinite(v)||v<5||v>40){out.innerHTML='<span class="chip c-red">Введи число 5–40 (удари за 10 с)</span>';AudioFX.wrong();return;}
+  const bpm=Math.round(v*6);let chip,txt;
+  if(bpm<90){chip="c-amber";txt="Низьке навантаження — продовжуй розминку";}
+  else if(bpm<=125){chip="c-green";txt="У зоні розминки ✓ Можна до техніки";}
+  else if(bpm<=165){chip="c-blue";txt="Основна зона — стеж за самопочуттям";}
+  else{chip="c-red";txt="Занадто високо — знизь темп і відпочинь";}
+  out.innerHTML='<span class="pv">'+bpm+'</span><span>уд/хв</span><span class="chip '+chip+'">'+txt+'</span>';
+  AudioFX.zoneGood();
+});
+
+/* ---------- technique ---------- */
+const TECH=[
+  {name:"Стійка (вихідне положення)",cue:"Ноги зігнуті, вага на носках, ракетка попереду",pose:"ttStance",ann:"stance",
+   desc:"Стань боком до столу (для правші — ліва нога трохи попереду), ноги ширше плечей і зігнуті, тулуб нахилений вперед, вага на передній частині стоп. Ракетка перед собою на рівні столу.",
+   keys:["Коліна зігнуті — «пружина» готова","Вага на носках, п'яти ледь торкаються підлоги","Ракетка попереду, очі стежать за м'ячем"],
+   mistake:"Стояти на прямих ногах — пізня реакція на відскок і втрата темпу.",
+   medical:"Зігнуті коліна та нахил тулуба розподіляють навантаження і знімають зайву напругу з попереку."},
+  {name:"Замах",cue:"Поворот тулуба, ракетка назад-вниз, вага на праву ногу",pose:"ttBack",ann:"back",
+   desc:"Поверни тулуб праворуч, відводячи ракетку назад і трохи вниз. Вага переходить на праву ногу, лікоть вільний, кут ракетки ще відкритий. Замах компактний — темп гри високий.",
+   keys:["Замах починається з повороту тулуба, не з руки","Ракетка йде назад-вниз — майбутня дуга вгору","Вага на правій (задній) нозі"],
+   mistake:"Замах лише рукою без тулуба — слабкий удар і перевантаження ліктя.",
+   medical:"Компактний замах через тулуб береже плече та зменшує ризик епікондиліту («тенісного ліктя»)."},
+  {name:"Ударний рух і контакт",cue:"Ноги → тулуб → рука; вища точка відскоку, закрита ракетка",pose:"ttHit",ann:"hit",
+   desc:"Розгинання ніг і поворот тулуба запускають руку вперед-вгору. Контакт — у вищій точці відскоку, трохи попереду себе. Ракетка закрита (нахилена вперед), «накриває» м'яч: тертя по верхньо-задній частині надає верхнього обертання — топспіну.",
+   keys:["Зусилля знизу вгору: ноги → тулуб → передпліччя → кисть","Контакт у вищій точці відскоку, попереду тулуба","Закрита ракетка + хльост кисті = верхнє обертання"],
+   mistake:"Відкрита ракетка — м'яч летить в аут; контакт позаду себе — втрата контролю.",
+   medical:"Коли зусилля йде з ніг і тулуба, лікоть і зап'ястя працюють у безпечному режимі — головна профілактика «тенісного ліктя»."},
+  {name:"Супровід (завершення)",cue:"Ракетка вперед-вгору до лівого плеча, вага на лівій нозі",pose:"ttFollow",ann:"follow",
+   desc:"Після контакту рука не зупиняється: ракетка продовжує дугу вперед-вгору і завершується біля лівого плеча / голови. Вага повністю на лівій нозі, тулуб розвернутий до столу.",
+   keys:["Плавна дуга вперед-вгору, без різкого гальмування","Завершення біля лівого плеча (для правші)","Вага перенесена на передню ногу"],
+   mistake:"Обривати рух одразу після контакту — втрата довжини удару та обертання.",
+   medical:"Повний супровід — це плавне гальмування руки: пікове навантаження на зв'язки ліктя та плеча значно менше."},
+  {name:"Повернення у стійку",cue:"Швидкий крок-повернення — знову готовність",pose:"ttStance",ann:"recover",
+   desc:"Одразу після завершення поверни ракетку перед себе, зігни коліна, віднови стійку. Невеликий підскок-крок допомагає зустріти наступний м'яч у будь-якій зоні столу.",
+   keys:["Повернення — частина удару, а не пауза","Ракетка знову попереду, коліна зігнуті","Погляд на ракетку суперника"],
+   mistake:"Залишатися в кінцевій позі — суперник грає у вільну зону.",
+   medical:"Ритм «удар — повернення» рівномірно розподіляє навантаження і вчить економії рухів: менше зайвих ривків — менше мікротравм."}
+];
+const techCanvas=h("techCanvas"),techCtx=techCanvas.getContext("2d");
+let ti=0,prevTi=0,techCur=clonePose(POSES.ttStance),techAuto=false,techAutoT=0,techIn=false;
+const techViewed=new Set();
+function renderPhaseList(){
+  h("phaseList").innerHTML=TECH.map((p,i)=>
+    '<button class="phase-btn'+(i===ti?" active":"")+(techViewed.has(i)?" seen":"")+'" type="button" data-phase="'+i+'">'+
+    '<span class="pn">0'+(i+1)+'</span><span><b>'+p.name+'</b><small>'+p.cue+'</small></span>'+
+    '<span class="seen">'+ic("check")+'</span></button>').join("");
+  h("techProgFill").style.width=(techViewed.size/5*100)+"%";
+  h("techProgText").textContent="Переглянуто "+techViewed.size+"/5";
+}
+function renderTechInfo(){
+  const p=TECH[ti],el=h("techInfo");
+  el.innerHTML='<h3><span class="pbadge">ФАЗА '+(ti+1)+'/5</span>'+p.name+'</h3><p>'+p.desc+'</p>'+
+    '<ul class="keylist">'+p.keys.map(k=>"<li>"+ic("check")+"<span>"+k+"</span></li>").join("")+'</ul>'+
+    '<div class="callout co-red">'+ic("x")+'<span><b>Типова помилка:</b> '+p.mistake+'</span></div>'+
+    '<div class="callout co-green">'+ic("heart")+'<span><b>Медичний акцент:</b> '+p.medical+'</span></div>';
+  el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+  h("techStageLbl").textContent="Фаза "+(ti+1)+" — "+p.name;
+}
+function setPhase(i,fromAuto){
+  prevTi=ti;ti=i;techViewed.add(i);techAutoT=0;
+  if(!fromAuto&&techAuto){techAuto=false;updateAutoBtn();}
+  renderPhaseList();renderTechInfo();
+  if(techViewed.size===5)completeStep("technique");
+}
+function updateAutoBtn(){
+  const b=h("autoBtn");b.setAttribute("aria-pressed",techAuto?"true":"false");
+  b.innerHTML=(techAuto?ic("pause"):ic("play"))+(techAuto?"Зупинити показ":"Автопоказ");
+  b.classList.toggle("btn-blue",techAuto);b.classList.toggle("btn-ghost",!techAuto);
+}
+h("phaseList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-phase]");if(b){setPhase(+b.dataset.phase,false);AudioFX.zoneGood();}
+});
+h("autoBtn").addEventListener("click",()=>{techAuto=!techAuto;techAutoT=0;updateAutoBtn();});
+function drawArrow(ctx,x1,y1,x2,y2,col,dash){
+  ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2;
+  if(dash)ctx.setLineDash([6,6]);
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+  const a=Math.atan2(y2-y1,x2-x1);
+  ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-10*Math.cos(a-0.4),y2-10*Math.sin(a-0.4));
+  ctx.lineTo(x2-10*Math.cos(a+0.4),y2-10*Math.sin(a+0.4));ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+function techDraw(){
+  const W=techCanvas._w,H=techCanvas._h;if(!W)return;
+  const ctx=techCtx;ctx.clearRect(0,0,W,H);
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#FDFDFF");bg.addColorStop(1,"#F2F5FD");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(27,87,214,.07)";
+  for(let x=18;x<W;x+=26)for(let y=18;y<H;y+=26){ctx.beginPath();ctx.arc(x,y,1.1,0,7);ctx.fill();}
+  ctx.fillStyle="rgba(27,87,214,.06)";ctx.font="900 "+Math.round(H*0.3)+"px Unbounded,Manrope,sans-serif";
+  ctx.textAlign="right";ctx.fillText("0"+(ti+1),W-14,H*0.34);
+  const gy=H*0.86,s=H/215,ax=W*0.4;
+  const tableY=gy-H*0.24,tL=ax+W*0.13,tR=W*0.97;
+  ctx.fillStyle="#D8DEEC";ctx.fillRect(tL+8,tableY+6,6,gy-tableY-6);ctx.fillRect(tR-16,tableY+6,6,gy-tableY-6);
+  const tg=ctx.createLinearGradient(0,tableY,0,tableY+9);tg.addColorStop(0,"#2E6BE8");tg.addColorStop(1,"#1B4FC0");
+  ctx.fillStyle=tg;ctx.fillRect(tL,tableY,tR-tL,9);
+  ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tL,tableY+1.5);ctx.lineTo(tR,tableY+1.5);ctx.stroke();
+  const nx=tL+(tR-tL)*0.42;
+  ctx.strokeStyle="rgba(58,70,104,.6)";ctx.lineWidth=1;
+  for(let y=tableY-H*0.075;y<tableY;y+=5){ctx.beginPath();ctx.moveTo(nx-5,y);ctx.lineTo(nx+5,y);ctx.stroke();}
+  ctx.fillStyle="#3A4668";ctx.fillRect(nx-1.5,tableY-H*0.075,3,H*0.075);
+  ctx.fillStyle="#fff";ctx.fillRect(nx-6,tableY-H*0.075-3,12,4);
+  ctx.strokeStyle="#D9DFF0";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W*0.04,gy);ctx.lineTo(W*0.96,gy);ctx.stroke();
+  ctx.fillStyle="rgba(30,42,90,.15)";
+  ctx.beginPath();ctx.ellipse(ax,gy+5,30*s,6*s,0,0,7);ctx.fill();
+  drawAthlete(ctx,POSES[TECH[prevTi].pose],{x:ax,y:gy,s,alpha:0.1,paddle:true});
+  const w=drawAthlete(ctx,techCur,{x:ax,y:gy,s,number:"7",paddle:true});
+  const ann=TECH[ti].ann;
+  if(ann==="stance"){
+    drawArrow(ctx,w.ankN.x-14,gy-40*s,w.ankN.x-14,gy-8,"rgba(255,122,26,.85)",true);
+    drawArrow(ctx,w.ankF.x-14,gy-34*s,w.ankF.x-14,gy-8,"rgba(255,122,26,.55)",true);
+    ctx.fillStyle="rgba(255,122,26,.15)";ctx.beginPath();ctx.ellipse(ax,gy+3,42*s,7*s,0,0,7);ctx.fill();
+  }else if(ann==="back"){
+    ctx.save();ctx.strokeStyle="rgba(214,51,143,.75)";ctx.lineWidth=2;ctx.setLineDash([6,6]);
+    ctx.beginPath();ctx.moveTo(ax+34*s,gy-64*s);ctx.quadraticCurveTo(ax+4*s,gy-30*s,ax-34*s,gy-34*s);ctx.stroke();ctx.restore();
+    drawArrow(ctx,ax-30*s,gy-32*s,ax-40*s,gy-26*s,"rgba(214,51,143,.85)",false);
+  }else if(ann==="hit"){
+    const bx=w.wN.x+16*s,by=w.wN.y-10*s;
+    ctx.save();ctx.strokeStyle="rgba(31,168,79,.85)";ctx.lineWidth=2;ctx.setLineDash([6,6]);
+    ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx+62*s,by-26*s,bx+120*s,by+34*s);ctx.stroke();ctx.restore();
+    drawTTBall(ctx,bx,by,8.5*s,0.6);
+    ctx.save();ctx.strokeStyle="rgba(255,122,26,.9)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(bx,by,13*s,-2.4,0.6);ctx.stroke();
+    drawArrow(ctx,bx+13*s*Math.cos(0.6),by+13*s*Math.sin(0.6),bx+13*s*Math.cos(0.9),by+13*s*Math.sin(0.9),"rgba(255,122,26,.9)",false);
+    ctx.restore();
+  }else if(ann==="follow"){
+    ctx.save();ctx.strokeStyle="rgba(27,87,214,.7)";ctx.lineWidth=2;ctx.setLineDash([6,6]);
+    ctx.beginPath();ctx.moveTo(ax+40*s,gy-60*s);ctx.quadraticCurveTo(ax+52*s,gy-104*s,ax+16*s,gy-118*s);ctx.stroke();ctx.restore();
+    drawArrow(ctx,ax+22*s,gy-116*s,ax+12*s,gy-118*s,"rgba(27,87,214,.85)",false);
+  }else if(ann==="recover"){
+    drawArrow(ctx,ax+44*s,gy-96*s,ax+18*s,gy-56*s,"rgba(15,163,163,.85)",true);
+    ctx.fillStyle="rgba(15,163,163,.14)";ctx.beginPath();ctx.ellipse(ax,gy+3,42*s,7*s,0,0,7);ctx.fill();
+    ctx.fillStyle="rgba(11,124,124,.8)";ctx.font="700 11px JetBrains Mono,monospace";ctx.textAlign="center";
+    ctx.fillText("знову готовність",ax,gy+22);
+  }
+}
+function techTick(dt){
+  if(!techIn)return;
+  if(techAuto){techAutoT+=dt;if(techAutoT>3.2)setPhase((ti+1)%5,true);}
+  techCur=mixPose(techCur,POSES[TECH[ti].pose],1-Math.exp(-dt*6));
+  techDraw();
+}
+
+/* ---------- GAME: Топспін-майстер ---------- */
+const gameCanvas=h("gameCanvas"),gctx=gameCanvas.getContext("2d");
+const DIFFS={
+  easy:{label:"Легкий",dur:2.3,hw:0.08,jit:0},
+  medium:{label:"Середній",dur:1.9,hw:0.06,jit:0.012},
+  hard:{label:"Складний",dur:1.55,hw:0.045,jit:0.022}
+};
+const ZONE_DEF=[
+  {c:0.3,name:"Замах",col:"#F5A300",colD:"#B45309"},
+  {c:0.68,name:"Удар",col:"#1FA84F",colD:"#157A3B"},
+  {c:0.86,name:"Повернення",col:"#1B57D6",colD:"#123C9E"}
+];
+const G={
+  state:"idle",paused:false,diff:store.get("diff","easy"),
+  pScore:0,oScore:0,rally:0,quality:0,shown:0,nextMod:0,
+  feed:null,ball:{mode:"held",x:0,y:0,vx:0,vy:0,rot:0,bounces:0,trail:[]},
+  oppX:0,oppAnim:{mode:"idle",t:0},playerX:0,
+  banner:null,betweenT:0,cdT:0,cdPrev:4,
+  stats:null,bests:store.get("bests",{}),
+  parts:[],floats:[],confetti:[],shake:0,netAmp:0
+};
+if(!DIFFS[G.diff])G.diff="easy";
+let gameIn=false,M=null;
+function metrics(){
+  const W=gameCanvas._w||800,H=gameCanvas._h||420;
+  const gy=H*0.86,tableY=H*0.62,tL=W*0.18,tR=W*0.82,netX=W*0.5,s=H/225;
+  const playerX=W*0.135,oppX=W*0.885;
+  return {W,H,gy,tableY,tL,tR,netX,s,playerX,oppX,
+    netTop:tableY-H*0.07,
+    bounceX:W*0.27,hitX:playerX+33*s,hitY:tableY-H*0.11,
+    oppHand:{x:oppX-30*s,y:tableY-H*0.10}};
+}
+function updateHud(){
+  h("sbYou").textContent=G.pScore;h("sbOpp").textContent=G.oScore;
+  h("hudBest").textContent=G.bests[G.diff]||0;
+  const r=h("hudRally");
+  if(G.rally>=2){r.hidden=false;h("rallyVal").textContent=G.rally;}else r.hidden=true;
+}
+function updateRecords(){
+  const vals=Object.values(G.bests);
+  h("heroRecord").textContent=vals.length?Math.max(...vals):"—";
+  updateHud();
+}
+function setActionLabel(){
+  const map={idle:"Почати гру",countdown:"Приготуйся…",play:"УДАР!  (Пробіл / тап)",between:"Далі ▸",end:"Ще сет",paused:"Продовжити"};
+  h("actionLabel").textContent=map[G.paused?"paused":G.state]||"УДАР!";
+  h("actionBtn").classList.remove("ready");
+}
+function showOv(id){["ovIdle","ovPause","ovEnd"].forEach(o=>h(o).hidden=(o!==id));}
+function hideOvs(){["ovIdle","ovPause","ovEnd"].forEach(o=>h(o).hidden=true);}
+function addFloat(text,x,y,col,size){G.floats.push({text,x,y,col,size:size||16,life:1.15,age:0});}
+function burst(x,y,n,cols,speed){
+  for(let i=0;i<n;i++){const a=rand(0,6.283),v=rand(speed*0.4,speed);
+    G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-50,life:rand(0.3,0.6),age:0,r:rand(1.8,4),col:cols[i%cols.length]});}
+  if(G.parts.length>160)G.parts.splice(0,G.parts.length-160);
+}
+function dust(x,y){for(let i=0;i<5;i++)G.parts.push({x:x+rand(-10,10),y:y+rand(-2,2),vx:rand(-30,30),vy:rand(-45,-12),life:rand(0.25,0.45),age:0,r:rand(2,4),col:"rgba(170,150,120,.45)"});}
+function startFeed(keepRally){
+  const d=DIFFS[G.diff];
+  if(!keepRally)G.rally=0;
+  const speedF=clamp(1-G.rally*0.045+G.nextMod,0.68,1.12);
+  G.nextMod=0;
+  const dur=d.dur*speedF;
+  const zones=ZONE_DEF.map(z=>({c:clamp(z.c+rand(-d.jit,d.jit),0.12,0.92),hw:d.hw,name:z.name,col:z.col,colD:z.colD}));
+  G.feed={t:0,dur,zones,next:0,accs:[null,null,null],grades:[null,null,null],
+    backT:-1,contactT:-1,recT:-1,hitDone:false,outcome:null,pointDone:false};
+  G.ball={mode:"feed",x:M.oppHand.x,y:M.oppHand.y,vx:0,vy:0,rot:0,bounces:0,trail:[]};
+  G.oppAnim={mode:"serve",t:0};
+  G.banner=null;
+  updateHud();
+}
+function restartSeries(){
+  G.pScore=0;G.oScore=0;G.rally=0;G.quality=0;G.shown=0;G.nextMod=0;
+  G.parts=[];G.floats=[];G.confetti=[];G.banner=null;G.feed=null;
+  G.stats={perfect:0,good:0,miss:0,phase:[0,0,0],phaseN:[0,0,0],winners:0,nets:0,outs:0,skips:0};
+  G.paused=false;hideOvs();
+  G.state="countdown";G.cdT=0;G.cdPrev=4;
+  AudioFX.whistle();updateHud();setActionLabel();
+}
+function zoneResolve(i,acc,grade,label){
+  const f=G.feed;f.accs[i]=acc;f.grades[i]=grade;
+  G.stats[grade==="perfect"?"perfect":grade==="good"?"good":"miss"]++;
+  G.stats.phase[i]+=acc;G.stats.phaseN[i]++;
+  const u=f.t/f.dur,bx=M.W*0.06+clamp(u,0,1)*M.W*0.88;
+  addFloat(label,bx,M.H-74,grade==="perfect"?"#1FA84F":grade==="good"?"#1B57D6":"#E23A2E",grade==="miss"?15:17);
+  if(grade==="perfect")AudioFX.zonePerfect();else if(grade==="good")AudioFX.zoneGood();else AudioFX.miss();
+  if(i===0){f.backT=f.t;G.quality+=Math.round(acc*60);}
+  if(i===2){
+    f.recT=f.t;G.quality+=Math.round(acc*40);
+    if(grade==="perfect"){G.nextMod=0.1;addFloat("Готовність ✓ наступна подача повільніша",M.W*0.5,M.H*0.5,"#123C9E",14);}
+    else if(grade==="miss"){G.nextMod=-0.08;addFloat("Пізнє повернення — суперник прискорює!",M.W*0.5,M.H*0.5,"#B3261E",14);}
+  }
+}
+function launchShot(acc,grade){
+  const b=G.ball,g=M.H*2.6;
+  const backAcc=G.feed.accs[0]||0;
+  let outcome,T,targetX;
+  if(acc<=0){outcome="net";}
+  else if(grade==="perfect"&&backAcc>0){outcome="winner";T=0.34;targetX=M.tR-M.W*0.05;}
+  else if(backAcc<=0&&acc<0.3){outcome="out";T=0.5;targetX=M.tR+M.W*0.12;}
+  else{outcome="good";T=0.5;targetX=M.netX+M.W*0.16;}
+  G.feed.outcome=outcome;
+  if(outcome==="net"){
+    b.mode="net";b.vx=(M.netX-14-b.x)/0.4;b.vy=-M.H*0.12;
+    AudioFX.net();G.netAmp=7;
+    return;
+  }
+  b.mode="shot";
+  const landY=outcome==="out"?M.gy-6:M.tableY-6;
+  b.vx=(targetX-b.x)/T;
+  b.vy=(landY-b.y-0.5*g*T*T)/T;
+  b.trail=[];b.bounces=0;
+  AudioFX.pok(acc);
+  G.shake=outcome==="winner"?6:3;
+  burst(b.x,b.y,outcome==="winner"?16:9,["#FF7A1A","#FFC93C","#FFFFFF","#1B57D6"],180+acc*160);
+  if(outcome==="winner"){AudioFX.point();G.stats.winners++;}
+}
+function contactResolve(acc,grade,label){
+  const f=G.feed;
+  f.hitDone=true;f.contactT=f.t;
+  zoneResolve(1,acc,grade,label);
+  G.quality+=Math.round(acc*100);
+  const backAcc=f.accs[0]||0;
+  let finalGrade=grade;
+  if(grade==="perfect"&&backAcc<=0){finalGrade="good";addFloat("Без замаху — слабкий удар!",M.W*0.42,M.H*0.4,"#B45309",14);}
+  launchShot(acc,finalGrade);
+  if(acc<=0){f.next=3;resolvePoint("opp","net");}
+}
+function resolvePoint(side,kind){
+  const f=G.feed;if(!f||f.pointDone)return;f.pointDone=true;
+  if(side==="you"){
+    G.pScore++;G.quality+=50;
+    G.banner={text:"ВІННЕР! Твоє очко 🏓",col:"#1FA84F",age:0};
+  }else{
+    G.oScore++;
+    if(kind==="net"){G.stats.nets++;G.banner={text:"У сітку — очко супернику",col:"#E23A2E",age:0};}
+    else if(kind==="out"){G.stats.outs++;G.banner={text:"Аут — очко супернику",col:"#E23A2E",age:0};}
+    else{G.stats.skips++;G.banner={text:"Пропуск м'яча — очко супернику",col:"#E23A2E",age:0};AudioFX.lost();}
+  }
+  G.state="between";G.betweenT=0;updateHud();setActionLabel();
+}
+function playerAction(){
+  if(G.paused){resumeGame();return;}
+  if(G.state==="idle"||G.state==="end"){restartSeries();return;}
+  if(G.state==="between"){G.betweenT=99;return;}
+  if(G.state!=="play"||!G.feed||G.feed.next>=3)return;
+  const f=G.feed,z=f.zones[f.next],u=f.t/f.dur,d=u-z.c;
+  let acc=0,grade="miss",label=d<0?"Рано!":"Пізно!";
+  if(Math.abs(d)<=z.hw){acc=1-Math.abs(d)/z.hw;grade=acc>=0.6?"perfect":"good";label=grade==="perfect"?"Ідеально!":"Добре";}
+  if(f.next===1){contactResolve(acc,grade,label);if(f.next<3)f.next=2;else f.next=3;}
+  else{zoneResolve(f.next,acc,grade,label);f.next++;}
+}
+function endSeries(){
+  G.state="end";setActionLabel();
+  const win=G.pScore>G.oScore;
+  const accAvg=G.stats.phaseN.map((n,i)=>n?G.stats.phase[i]/n:0);
+  const weak=accAvg.indexOf(Math.min(...accAvg));
+  const tips=["Замах: починай поворот тулуба раніше — стеж за жовтою зоною. Без замаху віннер неможливий.",
+    "Удар: контакт у вищій точці відскоку, закрита ракетка. Цілься в центр зеленої зони.",
+    "Повернення: одразу після удару — знову стійка. Синя зона дає контроль темпу наступної подачі."];
+  h("endRank").textContent=win?"Перемога у сеті! 🏓":"Сет за суперником — реванш?";
+  h("endMedalWrap").style.background=win?"linear-gradient(135deg,#FFC93C,#F5A300)":"linear-gradient(135deg,#9DB4E8,#5F79F2)";
+  h("endScore").textContent=G.pScore+" : "+G.oScore;
+  h("endAvg").textContent="якість техніки: "+G.quality+" • точність "+Math.round(accAvg.reduce((s,x)=>s+x,0)/3*100)+"%";
+  h("endWinners").textContent=G.stats.winners;
+  h("endNets").textContent=G.stats.nets;
+  h("endOuts").textContent=G.stats.outs;
+  h("endSkips").textContent=G.stats.skips;
+  h("endAdvice").innerHTML="<b>Порада тренера:</b> "+tips[weak]+' <a href="#technique">Повторити теорію ↗</a>';
+  if(!G.bests[G.diff]||G.quality>G.bests[G.diff]){
+    G.bests[G.diff]=G.quality;store.set("bests",G.bests);
+    toast("Новий рекорд якості («"+DIFFS[G.diff].label+"»): "+G.quality+"!","success");
+  }
+  updateRecords();
+  if(win){
+    for(let i=0;i<90;i++)G.confetti.push({x:rand(0,M.W),y:rand(-M.H*0.5,0),vx:rand(-30,30),vy:rand(60,160),rot:rand(0,6.28),vr:rand(-4,4),w:rand(5,9),hgt:rand(8,14),col:["#FFC93C","#1B57D6","#1FA84F","#D6338F","#FF7A1A","#0FA3A3"][i%6]});
+    AudioFX.fanfare();
+  }else AudioFX.lost();
+  showOv("ovEnd");
+  completeStep("game");
+}
+function pauseGame(){
+  if(G.paused||!(G.state==="play"||G.state==="countdown"||G.state==="between"))return;
+  G.paused=true;showOv("ovPause");setActionLabel();
+}
+function resumeGame(){if(!G.paused)return;G.paused=false;hideOvs();setActionLabel();}
+function playerPose(){
+  const f=G.feed;
+  if(!f||G.state==="between"||G.state==="end")return POSES.ttStance;
+  const t=f.t;
+  let pose=mixPose(POSES.ttStance,POSES.ttStance,0);
+  if(f.backT>=0){
+    const bu=clamp((t-f.backT)/0.12,0,1);
+    pose=mixPose(POSES.ttStance,POSES.ttBack,eoc(bu));
+  }
+  if(f.contactT>=0){
+    const hu=(t-f.contactT);
+    if(hu<0.09)pose=mixPose(POSES.ttBack,POSES.ttHit,eoc(hu/0.09));
+    else if(hu<0.24)pose=mixPose(POSES.ttHit,POSES.ttFollow,eoc((hu-0.09)/0.15));
+    else pose=POSES.ttFollow;
+    if(f.recT>=0||hu>0.5){
+      const ru=clamp((t-Math.max(f.recT,f.contactT+0.5))/0.18,0,1);
+      pose=mixPose(POSES.ttFollow,POSES.ttStance,eoc(ru));
+    }
+  }
+  return pose;
+}
+function ballPhysics(dt){
+  const b=G.ball,f=G.feed,g=M.H*2.6;
+  if(b.mode==="feed"&&f){
+    const uA=clamp(f.t/f.dur/0.42,0,1);
+    b.x=lerp(M.oppHand.x,M.bounceX,uA);
+    b.y=lerp(M.oppHand.y,M.tableY-6,uA)-M.H*0.16*Math.sin(Math.PI*uA);
+    b.rot+=dt*4;
+    if(uA>=1){b.mode="rise";AudioFX.tok();dust(M.bounceX,M.tableY);}
+  }else if(b.mode==="rise"&&f){
+    const uB=clamp((f.t/f.dur-0.42)/(0.68-0.42),0,1);
+    b.x=lerp(M.bounceX,M.hitX,uB);
+    b.y=M.tableY-6-(M.tableY-6-M.hitY)*eoq(uB);
+    b.rot+=dt*3;
+    if(f.t/f.dur>0.78&&!f.hitDone){b.mode="fall";b.vy=0;b.vx=-20;}
+  }else if(b.mode==="fall"||b.mode==="shot"||b.mode==="net"){
+    b.vy+=g*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+    b.rot+=(Math.abs(b.vx)+Math.abs(b.vy))*dt*0.02;
+    if(b.mode==="net"&&b.x>=M.netX-13&&b.y>M.netTop-4){b.x=M.netX-13;b.vx=-26;b.vy=Math.max(b.vy,30);G.netAmp=7;}
+    const onTable=b.x>M.tL&&b.x<M.tR;
+    const floorY=onTable&&b.vy>0&&b.y<M.tableY+14?M.tableY-6:M.gy-6;
+    if(b.y>=floorY){
+      b.y=floorY;
+      if(Math.abs(b.vy)>55){
+        b.vy*=-0.42;b.vx*=0.74;b.bounces++;AudioFX.tok();dust(b.x,b.y+5);
+        if(b.mode==="shot"&&onTable&&b.bounces===1&&f&&!f.pointDone){
+          if(f.outcome==="good"){
+            G.rally++;G.quality+=G.rally*5;
+            addFloat("Ралі ×"+G.rally,M.W*0.62,M.H*0.34,"#C25400",16);
+            G.oppAnim={mode:"return",t:0};
+            setTimeout(()=>{},0);
+            f.returning=true;f.returnT=0;
+          }else if(f.outcome==="winner"){
+            G.oppAnim={mode:"lunge",t:0};
+            resolvePoint("you","winner");
+          }
+        }
+        if(b.mode==="fall"&&b.bounces>=2&&f&&!f.pointDone){resolvePoint("opp","skip");}
+      }else{b.vy=0;b.vx*=0.9;}
+    }
+    if(b.mode==="shot"&&f&&f.outcome==="out"&&b.y>=M.gy-7&&!f.pointDone){resolvePoint("opp","out");}
+    if(b.mode==="net"&&f&&b.y>=M.gy-7&&Math.abs(b.vy)<60&&!f.pointDone){resolvePoint("opp","net");}
+    if(b.x>M.W+60||b.x<-60){
+      if(f&&!f.pointDone){resolvePoint("opp",f.outcome==="out"?"out":"skip");}
+      b.mode="rest";
+    }
+    b.trail.push({x:b.x,y:b.y});if(b.trail.length>13)b.trail.shift();
+  }
+}
+function gameTick(dt){
+  const W=gameCanvas._w,H=gameCanvas._h;if(!W)return;
+  M=metrics();
+  G.shown+=(G.quality-G.shown)*Math.min(1,dt*8);
+  h("hudScore").textContent=Math.round(G.shown);
+  G.shake*=Math.exp(-dt*7);G.netAmp*=Math.exp(-dt*3.2);
+  G.parts=G.parts.filter(p=>{p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=280*dt;return p.age<p.life;});
+  G.floats=G.floats.filter(f=>{f.age+=dt;f.y-=40*dt;return f.age<f.life;});
+  if(G.banner)G.banner.age+=dt;
+  if(G.state==="end")G.confetti=G.confetti.filter(c=>{c.x+=c.vx*dt;c.y+=c.vy*dt;c.rot+=c.vr*dt;return c.y<H+30;});
+  if(G.paused)return;
+  if(!gameIn&&G.state!=="end")return;
+  if(G.oppAnim.mode!=="idle"){G.oppAnim.t+=dt;if(G.oppAnim.t>0.7&&G.oppAnim.mode!=="lunge")G.oppAnim={mode:"idle",t:0};if(G.oppAnim.mode==="lunge"&&G.oppAnim.t>1.2)G.oppAnim={mode:"idle",t:0};}
+  if(G.state==="countdown"){
+    G.cdT+=dt;
+    const n=3-Math.floor(G.cdT/0.6);
+    if(n!==G.cdPrev&&n>=1){AudioFX.beep();G.cdPrev=n;}
+    if(G.cdT>=1.8){AudioFX.go();G.state="play";startFeed(false);setActionLabel();}
+  }else if(G.state==="play"&&G.feed){
+    const f=G.feed;f.t+=dt;
+    const u=f.t/f.dur;
+    while(f.next<3&&u>f.zones[f.next].c+f.zones[f.next].hw){
+      if(f.next===1&&!f.hitDone){
+        f.hitDone=true;zoneResolve(1,0,"miss","Пізно!");f.next=3;
+        if(G.ball.mode==="rise"||G.ball.mode==="feed"){G.ball.mode="fall";G.ball.vy=0;G.ball.vx=-20;}
+      }else{zoneResolve(f.next,0,"miss","Пізно!");f.next++;}
+    }
+    ballPhysics(dt);
+    if(f.returning){
+      f.returnT+=dt;
+      if(f.returnT>0.32){startFeed(true);}
+    }
+    const btn=h("actionBtn");
+    const ready=f.next<3&&Math.abs(u-f.zones[f.next].c)<=f.zones[f.next].hw;
+    btn.classList.toggle("ready",ready);
+    if(!f.hitDone&&f.t>f.dur+1.6&&!f.pointDone)resolvePoint("opp","skip");
+  }else if(G.state==="between"){
+    G.betweenT+=dt;
+    if(G.feed)ballPhysics(dt);
+    if(G.betweenT>=1.5){
+      if(G.pScore>=11||G.oScore>=11)endSeries();
+      else{G.state="play";startFeed(false);setActionLabel();}
+    }
+  }
+}
+function rr(ctx,x,y,w,hgt,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+hgt,r);ctx.arcTo(x+w,y+hgt,x,y+hgt,r);
+  ctx.arcTo(x,y+hgt,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function gameDraw(){
+  const W=gameCanvas._w,H=gameCanvas._h;if(!W||!M)return;
+  const ctx=gctx;ctx.clearRect(0,0,W,H);
+  ctx.save();
+  if(G.shake>0.3)ctx.translate(rand(-G.shake,G.shake),rand(-G.shake,G.shake));
+  const wall=ctx.createLinearGradient(0,0,0,M.gy);wall.addColorStop(0,"#FDF9F0");wall.addColorStop(1,"#F3EDE0");
+  ctx.fillStyle=wall;ctx.fillRect(0,0,W,M.gy);
+  for(let i=0;i<3;i++){
+    const wx=W*0.08+i*W*0.24,wy=H*0.07,ww=W*0.15,wh=H*0.2;
+    const wg=ctx.createLinearGradient(wx,wy,wx,wy+wh);wg.addColorStop(0,"#CFE4FF");wg.addColorStop(1,"#EAF4FF");
+    ctx.fillStyle=wg;rr(ctx,wx,wy,ww,wh,8);ctx.fill();
+    ctx.strokeStyle="#E2D9C4";ctx.lineWidth=3;rr(ctx,wx,wy,ww,wh,8);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(wx+ww/2,wy);ctx.lineTo(wx+ww/2,wy+wh);ctx.stroke();
+  }
+  ctx.fillStyle="rgba(255,220,120,.5)";ctx.beginPath();ctx.arc(W*0.14,H*0.12,H*0.05,0,7);ctx.fill();
+  ctx.fillStyle="#FFFFFF";rr(ctx,W*0.32,H*0.31,W*0.36,H*0.075,10);ctx.fill();
+  ctx.strokeStyle="#E5DECB";ctx.lineWidth=1.5;rr(ctx,W*0.32,H*0.31,W*0.36,H*0.075,10);ctx.stroke();
+  ctx.fillStyle="#1B57D6";ctx.font="700 "+Math.max(9,H*0.026)+"px Manrope,sans-serif";ctx.textAlign="center";
+  ctx.fillText("НАСТІЛЬНИЙ ТЕНІС • МЕДКОЛЕДЖ",W*0.5,H*0.31+H*0.05);
+  const pcols=["#FF7A1A","#1B57D6","#D6338F","#1FA84F","#FFC93C","#0FA3A3"];
+  for(let i=0;i<9;i++){
+    const px=W*0.05+i*W*0.11,py=H*0.028+Math.sin(i/8*Math.PI)*H*0.02;
+    ctx.fillStyle=pcols[i%6];ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+W*0.03,py);ctx.lineTo(px+W*0.015,py+H*0.045);ctx.closePath();ctx.fill();
+  }
+  const fl=ctx.createLinearGradient(0,M.gy,0,H);fl.addColorStop(0,"#EBB56E");fl.addColorStop(1,"#D6974C");
+  ctx.fillStyle=fl;ctx.fillRect(0,M.gy,W,H-M.gy);
+  ctx.strokeStyle="rgba(120,70,20,.12)";ctx.lineWidth=1;
+  for(let x=0;x<W;x+=46){ctx.beginPath();ctx.moveTo(x,M.gy);ctx.lineTo(x-14,H);ctx.stroke();}
+  ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(0,M.gy+2);ctx.lineTo(W,M.gy+2);ctx.stroke();
+  ctx.fillStyle="rgba(30,42,90,.12)";
+  ctx.beginPath();ctx.ellipse((M.tL+M.tR)/2,M.gy+6,(M.tR-M.tL)*0.52,7,0,0,7);ctx.fill();
+  ctx.fillStyle="#3A4668";
+  ctx.fillRect(M.tL+W*0.03,M.tableY+8,7,M.gy-M.tableY-8);
+  ctx.fillRect(M.tR-W*0.03-7,M.tableY+8,7,M.gy-M.tableY-8);
+  ctx.fillRect(M.tL+W*0.03,M.gy-H*0.07,M.tR-M.tL-W*0.06,5);
+  const tg=ctx.createLinearGradient(0,M.tableY,0,M.tableY+H*0.024);
+  tg.addColorStop(0,"#2E6BE8");tg.addColorStop(1,"#1B4FC0");
+  ctx.fillStyle=tg;rr(ctx,M.tL,M.tableY,M.tR-M.tL,H*0.024,4);ctx.fill();
+  ctx.strokeStyle="#FFFFFF";ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.moveTo(M.tL+2,M.tableY+2);ctx.lineTo(M.tR-2,M.tableY+2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(M.tL+2,M.tableY+2);ctx.lineTo(M.tL+2,M.tableY+H*0.022);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(M.tR-2,M.tableY+2);ctx.lineTo(M.tR-2,M.tableY+H*0.022);ctx.stroke();
+  const wob=Math.sin(performance.now()/60)*G.netAmp;
+  ctx.strokeStyle="rgba(58,70,104,.6)";ctx.lineWidth=1;
+  for(let y=M.netTop+3;y<M.tableY;y+=5){
+    const k=1-(y-M.netTop)/(M.tableY-M.netTop);
+    ctx.beginPath();ctx.moveTo(M.netX-7+wob*k,y);ctx.lineTo(M.netX+7+wob*k,y);ctx.stroke();}
+  for(let x=-7;x<=7;x+=4.6){ctx.beginPath();ctx.moveTo(M.netX+x+wob,M.netTop);ctx.lineTo(M.netX+x,M.tableY);ctx.stroke();}
+  ctx.fillStyle="#FFFFFF";rr(ctx,M.netX-8+wob,M.netTop-4,16,6,3);ctx.fill();
+  ctx.strokeStyle="#1B57D6";ctx.lineWidth=1.4;rr(ctx,M.netX-8+wob,M.netTop-4,16,6,3);ctx.stroke();
+  ctx.fillStyle="#3A4668";ctx.fillRect(M.netX-2,M.netTop,4,M.tableY-M.netTop+3);
+  let oppPose=POSES.ttStance,oppX=M.oppX;
+  if(G.oppAnim.mode==="serve")oppPose=G.oppAnim.t<0.25?POSES.ttServe:mixPose(POSES.ttServe,POSES.ttStance,clamp((G.oppAnim.t-0.25)/0.3,0,1));
+  else if(G.oppAnim.mode==="return"){oppPose=G.oppAnim.t<0.16?POSES.ttHit:mixPose(POSES.ttHit,POSES.ttStance,clamp((G.oppAnim.t-0.16)/0.3,0,1));oppX=M.oppX-W*0.02;}
+  else if(G.oppAnim.mode==="lunge"){oppPose=POSES.ttLunge;oppX=M.oppX+W*0.015;}
+  ctx.fillStyle="rgba(30,42,90,.13)";ctx.beginPath();ctx.ellipse(oppX,M.gy+4,24*M.s,5*M.s,0,0,7);ctx.fill();
+  drawAthlete(ctx,oppPose,{x:oppX,y:M.gy,s:M.s*0.97,facing:-1,jersey:"#9AA7C7",jerseyD:"#7E8BB0",skin:"#D9B58F",skinD:"#BB9670",alpha:0.92,paddle:true,paddleCol:"#2A2F3A"});
+  const pPose=playerPose();
+  const bob=(G.state==="play"&&G.feed&&G.feed.backT<0)?Math.sin(G.feed.t*7)*1.5:0;
+  ctx.fillStyle="rgba(30,42,90,.17)";ctx.beginPath();ctx.ellipse(M.playerX,M.gy+5,27*M.s,6*M.s,0,0,7);ctx.fill();
+  drawAthlete(ctx,pPose,{x:M.playerX,y:M.gy+bob,s:M.s,number:"7",paddle:true});
+  const b=G.ball;
+  if(b.mode==="shot"||b.mode==="fall"||b.mode==="net"){
+    for(let i=0;i<b.trail.length;i++){
+      const tr=b.trail[i],al=(i/b.trail.length)*0.35;
+      ctx.fillStyle="rgba(255,122,26,"+al.toFixed(3)+")";
+      ctx.beginPath();ctx.arc(tr.x,tr.y,6.5*M.s*(i/b.trail.length),0,7);ctx.fill();
+    }
+  }
+  const bp=b.mode==="held"?M.oppHand:{x:b.x,y:b.y};
+  const bAir=clamp((M.gy-bp.y)/(H*0.5),0,1);
+  ctx.fillStyle="rgba(30,42,90,"+(0.14*(1-bAir*0.6)).toFixed(3)+")";
+  const shY=bp.x>M.tL&&bp.x<M.tR&&bp.y<M.tableY?M.tableY+3:M.gy+4;
+  ctx.beginPath();ctx.ellipse(bp.x,shY,7*M.s*(1-bAir*0.4),2.6*M.s,0,0,7);ctx.fill();
+  drawTTBall(ctx,bp.x,bp.y,7.5*M.s,b.rot);
+  G.parts.forEach(p=>{ctx.globalAlpha=1-p.age/p.life;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();});
+  ctx.globalAlpha=1;
+  const f=G.feed;
+  if((G.state==="play"||G.state==="between")&&f){
+    const bx0=W*0.06,bw=W*0.88,by=H-40,bh=14;
+    ctx.fillStyle="#EAE4D3";rr(ctx,bx0,by,bw,bh,7);ctx.fill();
+    ctx.strokeStyle="#D8D2C0";ctx.lineWidth=1.5;rr(ctx,bx0,by,bw,bh,7);ctx.stroke();
+    f.zones.forEach((z,i)=>{
+      const zx=bx0+(z.c-z.hw)*bw,zw=z.hw*2*bw;
+      const done=f.grades[i]!=null;
+      ctx.globalAlpha=done?0.45:0.9;
+      ctx.fillStyle=z.col;rr(ctx,zx,by,zw,bh,6);ctx.fill();
+      ctx.fillStyle=z.colD;rr(ctx,bx0+(z.c-z.hw*0.45)*bw,by+3,z.hw*0.9*bw,bh-6,4);ctx.fill();
+      ctx.globalAlpha=1;
+      const expected=(G.state==="play"&&i===f.next);
+      if(expected){
+        ctx.strokeStyle=z.colD;ctx.lineWidth=2.4;
+        const pu=1+Math.sin(performance.now()/130)*0.12;
+        rr(ctx,zx-3*pu,by-3*pu,zw+6*pu,bh+6*pu,8);ctx.stroke();
+      }
+      ctx.fillStyle=done?(f.grades[i]==="miss"?"#B3261E":"#157A3B"):z.colD;
+      ctx.font="800 "+Math.max(9,H*0.024)+"px Manrope,sans-serif";ctx.textAlign="center";
+      const lbl=done?(f.grades[i]==="miss"?"✗ "+z.name:"✓ "+z.name):z.name;
+      ctx.fillText(lbl,bx0+z.c*bw,by+bh+16);
+    });
+    if(G.state==="play"){
+      const u=clamp(f.t/f.dur,0,1),cx=bx0+u*bw;
+      ctx.save();ctx.shadowColor="#1B57D6";ctx.shadowBlur=12;
+      ctx.fillStyle="#FFFFFF";rr(ctx,cx-3.5,by-7,7,bh+14,4);ctx.fill();ctx.restore();
+      ctx.strokeStyle="#123C9E";ctx.lineWidth=2;rr(ctx,cx-3.5,by-7,7,bh+14,4);ctx.stroke();
+      const prompt=f.next<3?("Фаза: "+f.zones[f.next].name.toUpperCase()+(f.next===1?" — вища точка відскоку!":" — тисни!")):"М'яч у грі…";
+      ctx.font="800 "+Math.max(11,H*0.03)+"px Manrope,sans-serif";
+      const tw=ctx.measureText(prompt).width;
+      ctx.fillStyle="rgba(255,255,255,.94)";rr(ctx,W/2-tw/2-16,H*0.09,tw+32,H*0.055,999);ctx.fill();
+      ctx.strokeStyle=f.next<3?f.zones[f.next].col:"#D8D2C0";ctx.lineWidth=2;rr(ctx,W/2-tw/2-16,H*0.09,tw+32,H*0.055,999);ctx.stroke();
+      ctx.fillStyle="#1E2433";ctx.textAlign="center";ctx.fillText(prompt,W/2,H*0.09+H*0.038);
+      if(G.rally>=2){
+        ctx.font="800 "+Math.max(10,H*0.026)+"px Manrope,sans-serif";ctx.fillStyle="#C25400";
+        ctx.fillText("Темп ралі: "+Math.round(100/clamp(1-G.rally*0.045,0.68,1))+"%",W/2,H*0.09+H*0.085);
+      }
+    }
+  }
+  if(G.banner&&(G.state==="between"||G.banner.age<1.6)){
+    const sc=Math.min(1,G.banner.age/0.18),al=G.banner.age>1.2?1-(G.banner.age-1.2)/0.4:1;
+    ctx.save();ctx.globalAlpha=clamp(al,0,1);ctx.translate(W/2,H*0.3);ctx.scale(0.6+0.4*eoc(sc),0.6+0.4*eoc(sc));
+    ctx.font="900 "+Math.max(15,H*0.044)+"px Unbounded,Manrope,sans-serif";ctx.textAlign="center";
+    const tw=ctx.measureText(G.banner.text).width;
+    ctx.fillStyle="rgba(255,255,255,.95)";rr(ctx,-tw/2-22,-H*0.042,tw+44,H*0.07,16);ctx.fill();
+    ctx.strokeStyle=G.banner.col;ctx.lineWidth=2.5;rr(ctx,-tw/2-22,-H*0.042,tw+44,H*0.07,16);ctx.stroke();
+    ctx.fillStyle=G.banner.col;ctx.fillText(G.banner.text,0,H*0.01);
+    ctx.restore();
+  }
+  G.floats.forEach(fl=>{
+    const al=1-fl.age/fl.life;
+    ctx.save();ctx.globalAlpha=clamp(al,0,1);
+    ctx.font="800 "+fl.size+"px Manrope,sans-serif";ctx.textAlign="center";
+    ctx.lineWidth=4;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.strokeText(fl.text,fl.x,fl.y);
+    ctx.fillStyle=fl.col;ctx.fillText(fl.text,fl.x,fl.y);ctx.restore();
+  });
+  if(G.state==="countdown"){
+    const n=Math.max(1,3-Math.floor(G.cdT/0.6)),ph=(G.cdT%0.6)/0.6;
+    ctx.save();ctx.translate(W/2,H*0.4);
+    ctx.strokeStyle="rgba(27,87,214,.3)";ctx.lineWidth=5;
+    ctx.beginPath();ctx.arc(0,0,52,-Math.PI/2,-Math.PI/2+6.283*(1-ph));ctx.stroke();
+    ctx.font="900 "+Math.round(H*0.14*(1+0.15*(1-ph)))+"px Unbounded,Manrope,sans-serif";
+    ctx.textAlign="center";ctx.fillStyle="#1B57D6";ctx.fillText(n,0,H*0.05);
+    ctx.font="800 "+Math.max(11,H*0.03)+"px Manrope,sans-serif";ctx.fillStyle="#5A6478";
+    ctx.fillText("Приготуйся до подачі…",0,H*0.14);ctx.restore();
+  }
+  G.confetti.forEach(c=>{ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.rot);ctx.fillStyle=c.col;ctx.fillRect(-c.w/2,-c.hgt/2,c.w,c.hgt);ctx.restore();});
+  ctx.restore();
+}
+h("btnStart").addEventListener("click",restartSeries);
+h("btnAgain").addEventListener("click",restartSeries);
+h("btnResume").addEventListener("click",resumeGame);
+h("btnChange").addEventListener("click",()=>{G.state="idle";hideOvs();showOv("ovIdle");updateHud();setActionLabel();});
+h("pauseBtn").addEventListener("click",()=>{G.paused?resumeGame():pauseGame();});
+h("restartBtn").addEventListener("click",restartSeries);
+gameCanvas.addEventListener("pointerdown",e=>{e.preventDefault();playerAction();});
+gameCanvas.addEventListener("contextmenu",e=>e.preventDefault());
+h("actionBtn").addEventListener("pointerdown",e=>{e.preventDefault();playerAction();});
+h("actionBtn").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();playerAction();}});
+document.querySelectorAll(".diff-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const d=btn.dataset.diff;if(d===G.diff)return;
+    G.diff=d;store.set("diff",d);
+    document.querySelectorAll(".diff-btn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.diff===d?"true":"false"));
+    updateHud();
+    toast(G.state==="play"||G.state==="between"?"Складність «"+DIFFS[d].label+"» — з наступної подачі":"Складність: "+DIFFS[d].label,"info");
+    AudioFX.zoneGood();
+  });
+});
+document.querySelectorAll(".diff-btn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.diff===G.diff?"true":"false"));
+
+/* ---------- breathing ---------- */
+const BREATH={in:4,hold:2,out:6,cycles:4};
+const breath={running:false,elapsed:0,done:false,lastPhase:""};
+const breathTotal=(BREATH.in+BREATH.hold+BREATH.out)*BREATH.cycles;
+function breathTick(dt){
+  if(!breath.running)return;
+  breath.elapsed+=dt;
+  if(breath.elapsed>=breathTotal){
+    breath.running=false;breath.done=true;breath.elapsed=breathTotal;
+    h("breathPhase").textContent="Відновлено ✓";h("breathCount").textContent="🏓";
+    h("breathCycle").textContent="4 цикли виконано";
+    h("breathBtnLabel").textContent="Повторити";
+    h("breathCard").className="card breath-card";
+    h("breathG").setAttribute("transform","translate(130 130) scale(1) translate(-130 -130)");
+    h("breathRing").style.strokeDashoffset=0;
+    AudioFX.perfect();completeStep("cooldown");
+    return;
+  }
+  const cyc=Math.floor(breath.elapsed/12),t=breath.elapsed%12;
+  let phase,scale,left;
+  if(t<4){phase="in";scale=lerp(0.72,1.18,eoq(t/4));left=Math.ceil(4-t);}
+  else if(t<6){phase="hold";scale=1.18+Math.sin((t-4)*5)*0.015;left=Math.ceil(6-t);}
+  else{phase="out";scale=lerp(1.18,0.72,eoq((t-6)/6));left=Math.ceil(12-t);}
+  if(phase!==breath.lastPhase){breath.lastPhase=phase;AudioFX.chime(phase);
+    h("breathCard").className="card breath-card phase-"+phase;}
+  h("breathPhase").textContent=phase==="in"?"Вдих носом…":phase==="hold"?"Затримай…":"Видих повільно…";
+  h("breathCount").textContent=left+" с";
+  h("breathCycle").textContent="Цикл "+(cyc+1)+" / 4";
+  h("breathG").setAttribute("transform","translate(130 130) scale("+scale.toFixed(4)+") translate(-130 -130)");
+  h("breathRing").style.strokeDashoffset=(741.4*(1-breath.elapsed/breathTotal)).toFixed(1);
+}
+h("breathBtn").addEventListener("click",()=>{
+  if(breath.done){breath.done=false;breath.elapsed=0;breath.lastPhase="";}
+  breath.running=!breath.running;
+  h("breathBtnLabel").textContent=breath.running?"Пауза":"Продовжити";
+  if(breath.running)AudioFX.chime("in");
+});
+h("breathReset").addEventListener("click",()=>{
+  breath.running=false;breath.done=false;breath.elapsed=0;breath.lastPhase="";
+  h("breathPhase").textContent="Готово?";h("breathCount").textContent="48 с";h("breathCycle").textContent="Цикл 0 / 4";
+  h("breathBtnLabel").textContent="Почати дихання";
+  h("breathCard").className="card breath-card";
+  h("breathG").setAttribute("transform","translate(130 130) scale(1) translate(-130 -130)");
+  h("breathRing").style.strokeDashoffset=741.4;
+});
+h("cooldownDoneBtn").addEventListener("click",()=>completeStep("cooldown"));
+const STRETCHES=[
+  {t:"Згинання-розгинання кисті з легкою амплітудою",d:"20 с на руку",tag:"Зап'ястя та передпліччя"},
+  {t:"Стретчинг плеча через груди",d:"20 с на руку",tag:"Дельтоподібні"},
+  {t:"Трицепс за головою (м'яко, без ривків)",d:"20 с на руку",tag:"Трицепс, лікоть"},
+  {t:"Нахил вперед сидячи",d:"30 с",tag:"Задня поверхня стегна, спина"},
+  {t:"Розтягнення литки біля стіни",d:"20 с на ногу",tag:"Литкові м'язи"}
+];
+h("stretchList").innerHTML=STRETCHES.map(s=>
+  '<div class="card stretch-row"><span class="sd">'+ic("wind")+'</span>'+
+  '<span><b>'+s.t+'</b><small>'+s.tag+'</small></span>'+
+  '<span class="chip c-teal dose">'+s.d+'</span></div>').join("");
+
+/* ---------- quiz ---------- */
+const QUESTIONS=[
+  {q:"З якого положення починається нападаючий удар у настільному тенісі?",o:["З прямої стійки на прямих ногах","Із зігнутих ніг, вага на носках, ракетка попереду","Зі схрещених ніг","З положення спиною до столу"],c:1,
+   why:"Стійка тенісиста: коліна зігнуті, вага на передній частині стоп, ракетка перед собою — це стартова готовність до будь-якого відскоку."},
+  {q:"У якій фазі відскоку найкраще виконувати контакт при топспіні?",o:["Одразу після торкання столу","У вищій точці відскоку","Коли м'яч уже впав нижче рівня столу","Байдуже, коли зручно"],c:1,
+   why:"Вища точка відскоку дає найкращий кут атаки та час на замах — саме там виконується контакт при нападаючому ударі."},
+  {q:"Який кут ракетки при нападаючому ударі (топспін)?",o:["Відкрита — площина дивиться вгору","Закрита — нахилена вперед, «накриває» м'яч","Вертикальна без нахилу","Ракетка горизонтальна, як лопата"],c:1,
+   why:"Закрита ракетка «накриває» м'яч: тертя по верхньо-задній частині створює верхнє обертання, яке занурює м'яч у стіл суперника."},
+  {q:"Звідки починається ударне зусилля у правильному топспіні?",o:["Лише з кисті","Лише з передпліччя","З ніг і повороту тулуба, далі — рука","Зі стрибка вгору"],c:2,
+   why:"Ланцюг «ноги → тулуб → плече → передпліччя → кисть» дає силу без перевантаження дрібних суглобів руки."},
+  {q:"Навіщо перед грою окремо розминати кисті та передпліччя?",o:["Щоб ракетка не ковзала","Це профілактика перевантаження зап'ястя та «тенісного ліктя","Щоб збільшити вагу удару вдвічі","Це не обов'язково"],c:1,
+   why:"Тисячі повторних рухів кистю навантажують сухожилки розгиначів передпліччя — розігрів знижує ризик епікондиліту («тенісного ліктя»)."},
+  {q:"Помірна зона ЧСС для студентів 17–20 років в основній частині заняття?",o:["60–80 уд/хв","130–160 уд/хв","190–200 уд/хв","Понад 200 уд/хв"],c:1,
+   why:"Це ≈65–80% від максимальної ЧСС (220 − вік): безпечне та ефективне аеробне навантаження для цієї вікової групи."},
+  {q:"Що потрібно зробити одразу після завершення удару?",o:["Завмерти в кінцевій позі","Повернутися у стійку — готовність до наступного м'яча","Опустити ракетку вниз і відпочити","Відвернутися від столу"],c:1,
+   why:"Повернення у стійку — частина техніки: суперник відповість швидко, і зустріти його м'яч можна лише з готового положення."},
+  {q:"Навіщо потрібна заминка після заняття?",o:["Щоб одразу сісти й відпочити","Поступово знизити ЧСС і прискорити відновлення","Щоб підвищити навантаження наприкінці","Вона не обов'язкова"],c:1,
+   why:"Плавне зниження навантаження запобігає запамороченню, а стретчинг передпліччя та плечей знімає накопичену напругу."}
+];
+const LETTERS=["А","Б","В","Г"];
+let quizRun=null,qi=0,qScore=0,qPhase="question",qMistakes=[],quizIn=false;
+function buildQuizRun(){
+  quizRun=shuffle(QUESTIONS).map(q=>{
+    const idx=shuffle([0,1,2,3]);
+    return {q:q.q,o:idx.map(i=>q.o[i]),c:idx.indexOf(q.c),why:q.why};
+  });
+  qi=0;qScore=0;qMistakes=[];qPhase="question";renderQuestion();
+}
+function renderQuestion(){
+  const q=quizRun[qi];
+  h("quizCount").textContent="Питання "+(qi+1)+"/"+quizRun.length;
+  h("quizBarFill").style.width=(qi/quizRun.length*100)+"%";
+  h("quizBox").innerHTML='<div class="q-text">'+q.q+'</div><div class="q-opts">'+
+    q.o.map((o,i)=>'<button class="q-opt" type="button" data-opt="'+i+'"><span class="ql">'+LETTERS[i]+'</span><span>'+o+'</span></button>').join("")+
+    '</div><div id="qFeedback"></div>';
+  qPhase="question";
+}
+function answerQuiz(i){
+  if(qPhase!=="question")return;
+  const q=quizRun[qi],ok=i===q.c;
+  qPhase="feedback";
+  if(ok){qScore++;AudioFX.correct();}
+  else{AudioFX.wrong();qMistakes.push({q:q.q,your:q.o[i],right:q.o[q.c]});}
+  h("quizBox").querySelectorAll(".q-opt").forEach((b,bi)=>{
+    b.disabled=true;
+    if(bi===q.c)b.classList.add("correct");
+    else if(bi===i)b.classList.add("wrong");
+  });
+  h("qFeedback").innerHTML='<div class="q-why '+(ok?"ok":"no")+'">'+ic(ok?"check":"x")+
+    '<span><b>'+(ok?"Правильно!":"Не зовсім.")+'</b> '+q.why+'</span></div>'+
+    '<div class="q-next"><button class="btn btn-blue btn-sm" type="button" data-next="1">'+
+    (qi+1<quizRun.length?"Наступне питання":"Показати результат")+ic("chev")+'</button></div>';
+  h("quizBarFill").style.width=((qi+1)/quizRun.length*100)+"%";
+}
+function renderQuizEnd(){
+  qPhase="end";
+  const total=quizRun.length,pct=Math.round(qScore/total*100),grade=Math.max(1,Math.round(pct*12/100)),pass=pct>=70;
+  const best=store.get("quizBest",null);
+  if(best==null||pct>best){store.set("quizBest",pct);h("quizBest").textContent="Рекорд: "+pct+"%";}
+  const verdict=pct>=90?"Відмінно! Топспін, правила та безпека — на рівні.":pass?"Зараховано! Ще раз глянь пояснення до помилок — і буде ідеально.":"Поки слабко. Повернись до розділу «Техніка» та розминки — і спробуй ще.";
+  h("quizBox").innerHTML='<div class="quiz-end">'+
+    '<div class="qring"><svg viewBox="0 0 170 170"><circle class="bgc" cx="85" cy="85" r="72"/><circle class="fgc" id="qRingFg" cx="85" cy="85" r="72" stroke-dashoffset="452.4"/></svg>'+
+    '<div class="qr-in"><b>'+pct+'%</b><small>'+qScore+' з '+total+'</small></div></div>'+
+    '<div class="q-grade" style="color:'+(pass?"var(--green)":"var(--red)")+'">'+(pass?"Зараховано":"Не зараховано")+' • ≈ '+grade+'/12 балів</div>'+
+    '<div class="q-verdict">'+verdict+'</div>'+
+    (qMistakes.length?'<div class="q-mistakes">'+qMistakes.map(m=>'<div class="qm"><b>'+m.q+'</b>Твоя відповідь: '+m.your+'<br><span class="fix">Правильно: '+m.right+'</span></div>').join("")+'</div>':"")+
+    '<div class="ov-btns"><button class="btn btn-blue" type="button" data-retry="1">'+ic("restart")+'Пройти ще раз</button>'+
+    (!pass?'<a class="btn btn-ghost" href="#technique">'+ic("book")+'До теорії</a>':"")+'</div></div>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const ring=h("qRingFg");if(ring)ring.style.strokeDashoffset=(452.4*(1-pct/100)).toFixed(1);
+  }));
+  if(pass){AudioFX.fanfare();completeStep("quiz");}
+}
+h("quizBox").addEventListener("click",e=>{
+  const opt=e.target.closest("[data-opt]");
+  if(opt){answerQuiz(+opt.dataset.opt);return;}
+  if(e.target.closest("[data-next]")){qi++;qi<quizRun.length?renderQuestion():renderQuizEnd();return;}
+  if(e.target.closest("[data-retry]")){buildQuizRun();AudioFX.zoneGood();}
+});
+const qBestInit=store.get("quizBest",null);
+if(qBestInit!=null)h("quizBest").textContent="Рекорд: "+qBestInit+"%";
+
+/* ---------- homework ---------- */
+const HW_ITEMS=[
+  "Обрати інструмент (Canva, Genially, Figma або PowerPoint)",
+  "Показати всі 5 фаз нападаючого удару (стійка → замах → контакт → супровід → повернення)",
+  "Додати 3 типові помилки та спосіб їх уникнути (кут ракетки, робота тулуба, повернення)",
+  "Додати медичний блок: профілактика зап'ястя та «тенісного ліктя» (мінімум 2 поради)",
+  "Вказати пульсові зони: розминка 100–120, основна 130–160 уд/хв",
+  "Підписати ПІБ і групу та надіслати викладачу до 20:00 ср, 9.12"
+];
+let hwChecks=store.get("hwChecks",[false,false,false,false,false,false]);
+if(!Array.isArray(hwChecks)||hwChecks.length!==6)hwChecks=[false,false,false,false,false,false];
+function renderHw(){
+  h("hwList").innerHTML=HW_ITEMS.map((t,i)=>
+    '<li><button class="hw-check" type="button" role="checkbox" aria-checked="'+(hwChecks[i]?"true":"false")+'" data-hw="'+i+'">'+
+    '<span class="box">'+ic("check")+'</span><span class="txt">'+t+'</span></button></li>').join("");
+  const n=hwChecks.filter(Boolean).length;
+  h("hwProgFill").style.width=(n/6*100)+"%";
+  h("hwProgText").textContent=n+"/6 вимог";
+  h("hwStatus").textContent=n===6?"Усе готово — надсилай роботу! ✓":n>=3?"Гарний темп, продовжуй":"Виконуй вимоги по черзі";
+  h("hwStatus").className="chip "+(n===6?"c-green":"c-magenta");
+}
+h("hwList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-hw]");if(!b)return;
+  const i=+b.dataset.hw;hwChecks[i]=!hwChecks[i];store.set("hwChecks",hwChecks);
+  renderHw();AudioFX.zoneGood();
+  if(hwChecks.every(Boolean))completeStep("homework");
+});
+h("hwResetBtn").addEventListener("click",()=>{hwChecks=[false,false,false,false,false,false];store.set("hwChecks",hwChecks);renderHw();});
+
+/* ---------- infographic ---------- */
+function svgAthlete(pose,x,gy,s,paddle){
+  const j=joints(pose);
+  const L=(a,b,w,c)=>'<line x1="'+(x+a.x*s).toFixed(1)+'" y1="'+(gy+a.y*s).toFixed(1)+'" x2="'+(x+b.x*s).toFixed(1)+'" y2="'+(gy+b.y*s).toFixed(1)+'" stroke="'+c+'" stroke-width="'+(w*s).toFixed(1)+'" stroke-linecap="round"/>';
+  const D=(p,r,c)=>'<circle cx="'+(x+p.x*s).toFixed(1)+'" cy="'+(gy+p.y*s).toFixed(1)+'" r="'+(r*s).toFixed(1)+'" fill="'+c+'"/>';
+  const mid=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t)});
+  let out='<ellipse cx="'+x+'" cy="'+(gy+4)+'" rx="'+(24*s).toFixed(1)+'" ry="'+(4.5*s).toFixed(1)+'" fill="rgba(30,42,90,.14)"/>';
+  out+=L(j.S,j.eF,7,"#123C9E")+L(j.eF,j.wF,6,"#C9925F");
+  out+=L(j.P,j.kF,8,"#C9925F")+L(j.kF,j.ankF,7,"#C9925F")+D(j.kF,4,"#131B3E");
+  out+=L(j.ankF,{x:j.ankF.x+5.5,y:j.ankF.y},5.6,"#D8DCE8");
+  out+=L(j.P,j.S,13,"#1B57D6");
+  out+=L(j.P,j.kN,8,"#E8B08A")+L(j.kN,j.ankN,7,"#E8B08A")+D(j.kN,4,"#1E2A5E");
+  out+=L(j.ankN,{x:j.ankN.x+5.5,y:j.ankN.y},5.6,"#FFFFFF");
+  out+=L(j.P,mid(j.P,j.kF,0.38),10,"#E4E7F2")+L(j.P,mid(j.P,j.kN,0.42),10,"#FFFFFF");
+  out+=D(j.H,8.5,"#E8B08A");
+  const hx=x+j.H.x*s,hy=gy+j.H.y*s,hr=8.6*s;
+  out+='<path d="M '+(hx-hr).toFixed(1)+' '+hy.toFixed(1)+' a '+hr.toFixed(1)+' '+hr.toFixed(1)+' 0 0 1 '+(2*hr).toFixed(1)+' 0 z" fill="#2E2A26"/>';
+  out+=D({x:j.H.x+4.2,y:j.H.y+0.5},1.1,"#1E2433");
+  out+=L(j.S,j.eN,7,"#1B57D6")+L(j.eN,j.wN,6,"#E8B08A")+D(j.wN,3.4,"#E8B08A");
+  let pad=null;
+  if(paddle){
+    const R=((pose.pa||0)-90)*Math.PI/180;
+    const wx=x+j.wN.x*s,wy=gy+j.wN.y*s;
+    const bx2=wx+Math.cos(R)*14*s,by2=wy+Math.sin(R)*14*s;
+    out+='<line x1="'+wx.toFixed(1)+'" y1="'+wy.toFixed(1)+'" x2="'+(wx+Math.cos(R)*7*s).toFixed(1)+'" y2="'+(wy+Math.sin(R)*7*s).toFixed(1)+'" stroke="#C0803D" stroke-width="'+(3.4*s).toFixed(1)+'" stroke-linecap="round"/>';
+    out+='<ellipse cx="'+bx2.toFixed(1)+'" cy="'+by2.toFixed(1)+'" rx="'+(7.6*s).toFixed(1)+'" ry="'+(8.8*s).toFixed(1)+'" fill="#E23A2E" stroke="#A81F14" stroke-width="'+(1.2*s).toFixed(1)+'" transform="rotate('+(((pose.pa||0)-90)*180/Math.PI+90).toFixed(1)+' '+bx2.toFixed(1)+' '+by2.toFixed(1)+')"/>';
+    pad={x:bx2,y:by2};
+  }
+  return {svg:out,pad,wN:{x:x+j.wN.x*s,y:gy+j.wN.y*s}};
+}
+function buildInfographic(){
+  const phases=[
+    {p:"ttStance",n:"Стійка",c1:"Коліна зігнуті,",c2:"вага на носках"},
+    {p:"ttBack",n:"Замах",c1:"Поворот тулуба,",c2:"ракетка назад-вниз"},
+    {p:"ttHit",n:"Контакт",c1:"Вища точка відскоку,",c2:"закрита ракетка",ball:true},
+    {p:"ttFollow",n:"Супровід",c1:"Дуга вперед-вгору",c2:"до лівого плеча"},
+    {p:"ttStance",n:"Повернення",c1:"Знову стійка —",c2:"готовність до м'яча"}
+  ];
+  let s='<svg id="infographicSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1240" font-family="Manrope, Arial, sans-serif">';
+  s+='<defs><linearGradient id="igBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B57D6"/><stop offset="1" stop-color="#123C9E"/></linearGradient>';
+  s+='<radialGradient id="igBall" cx=".35" cy=".3" r="1"><stop offset="0" stop-color="#FFB066"/><stop offset=".6" stop-color="#FF7A1A"/><stop offset="1" stop-color="#E05E00"/></radialGradient></defs>';
+  s+='<rect width="900" height="1240" fill="#FBF7EF"/>';
+  s+='<rect width="900" height="150" fill="url(#igBlue)"/>';
+  s+='<text x="40" y="38" fill="#AFC2FF" font-size="13" font-weight="700" letter-spacing="4">ФІЗКУЛЬТУРА • МЕДИЧНИЙ КОЛЕДЖ • НАСТІЛЬНИЙ ТЕНІС</text>';
+  s+='<text x="40" y="86" fill="#FFFFFF" font-size="40" font-weight="800" font-family="Unbounded, Manrope, Arial, sans-serif">НАПАДАЮЧИЙ УДАР</text>';
+  s+='<text x="40" y="120" fill="#DCE6FF" font-size="17" font-weight="600">Форхенд-топспін • типові помилки • профілактика травм</text>';
+  s+='<ellipse cx="812" cy="66" rx="30" ry="33" fill="#E23A2E" stroke="#A81F14" stroke-width="2.5" transform="rotate(-18 812 66)"/>';
+  s+='<rect x="820" y="92" width="12" height="26" rx="6" fill="#C0803D" transform="rotate(-32 826 105)"/>';
+  s+='<circle cx="862" cy="42" r="14" fill="url(#igBall)" stroke="#C25400" stroke-width="1.6"/>';
+  s+='<text x="40" y="196" fill="#1B57D6" font-size="15" font-weight="800" letter-spacing="3">01 • 5 ФАЗ ТЕХНІКИ</text>';
+  s+='<line x1="55" y1="400" x2="845" y2="400" stroke="#E0D8C4" stroke-width="3"/>';
+  s+='<rect x="60" y="352" width="780" height="9" rx="3" fill="#2E6BE8"/>';
+  s+='<line x1="60" y1="354" x2="840" y2="354" stroke="#fff" stroke-width="1.6"/>';
+  phases.forEach((ph,i)=>{
+    const x=112+i*170;
+    const a=svgAthlete(POSES[ph.p],x,400,1.32,true);
+    s+=a.svg;
+    if(ph.ball&&a.pad){
+      const bx=a.pad.x+16,by=a.pad.y-10;
+      s+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="10" fill="url(#igBall)" stroke="#C25400" stroke-width="1.4"/>';
+      s+='<path d="M '+(bx+13)+' '+(by-2)+' q 26 -12 46 14" fill="none" stroke="#1FA84F" stroke-width="2.5" stroke-dasharray="5 5"/>';
+      s+='<path d="M '+(bx-13)+' '+(by-4)+' a 14 14 0 0 1 10 -10" fill="none" stroke="#FF7A1A" stroke-width="2.2"/>';
+    }
+    if(i<4)s+='<path d="M '+(x+72)+' 300 l 12 8 l -12 8" fill="none" stroke="#B9C4DE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    s+='<circle cx="'+x+'" cy="443" r="15" fill="#1B57D6"/><text x="'+x+'" y="449" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">'+(i+1)+'</text>';
+    s+='<text x="'+x+'" y="482" fill="#1E2433" font-size="16.5" font-weight="800" text-anchor="middle">'+ph.n+'</text>';
+    s+='<text x="'+x+'" y="504" fill="#5A6478" font-size="12.5" font-weight="600" text-anchor="middle">'+ph.c1+'</text>';
+    s+='<text x="'+x+'" y="521" fill="#5A6478" font-size="12.5" font-weight="600" text-anchor="middle">'+ph.c2+'</text>';
+  });
+  s+='<rect x="40" y="560" width="820" height="180" rx="18" fill="#FDECEA"/>';
+  s+='<text x="70" y="598" fill="#E23A2E" font-size="15" font-weight="800" letter-spacing="3">02 • ТИПОВІ ПОМИЛКИ</text>';
+  const mistakes=[
+    ["Удар лише рукою","Зусилля: ноги → тулуб","→ передпліччя → кисть"],
+    ["Відкрита ракетка — аут","Закрий кут, «накривай»","м'яч — буде топспін"],
+    ["Немає повернення у стійку","Одразу після удару —","знову готова поза"]
+  ];
+  mistakes.forEach((m,i)=>{
+    const x=70+i*272;
+    s+='<text x="'+x+'" y="636" fill="#B3261E" font-size="14.5" font-weight="800">✗ '+m[0]+'</text>';
+    s+='<text x="'+x+'" y="664" fill="#157A3B" font-size="13" font-weight="700">→ '+m[1]+'</text>';
+    s+='<text x="'+(x+14)+'" y="683" fill="#157A3B" font-size="13" font-weight="700">'+m[2]+'</text>';
+    if(i<2)s+='<line x1="'+(x+248)+'" y1="620" x2="'+(x+248)+'" y2="716" stroke="#F4CCC7" stroke-width="2"/>';
+  });
+  s+='<rect x="40" y="770" width="820" height="164" rx="18" fill="#EAF7EE"/>';
+  s+='<text x="70" y="808" fill="#1FA84F" font-size="15" font-weight="800" letter-spacing="3">03 • ПРОФІЛАКТИКА ТРАВМ</text>';
+  const prev=["Розминка кистей і зап'ясть 2–3 хв — до першої подачі","«Тенісний лікоть»: зусилля з ніг і тулуба, компактний замах","Нековзка підошва + контроль ЧСС: основна частина 130–160"];
+  prev.forEach((p,i)=>{
+    const y=842+i*30;
+    s+='<circle cx="80" cy="'+(y-5)+'" r="9" fill="#1FA84F"/><path d="M 76 '+(y-5)+' l 3 3 l 6 -6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    s+='<text x="100" y="'+y+'" fill="#116233" font-size="14.5" font-weight="700">'+p+'</text>';
+  });
+  s+='<text x="40" y="988" fill="#1B57D6" font-size="15" font-weight="800" letter-spacing="3">04 • ПУЛЬСОВІ ЗОНИ ЗАНЯТТЯ (уд/хв)</text>';
+  const mapX=v=>240+(v-60)/120*560;
+  [60,100,140,180].forEach(v=>{
+    s+='<line x1="'+mapX(v)+'" y1="1006" x2="'+mapX(v)+'" y2="1140" stroke="#1E2433" stroke-opacity=".08" stroke-width="1.5"/>';
+    s+='<text x="'+mapX(v)+'" y="1160" fill="#5A6478" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">'+v+'</text>';
+  });
+  const bars=[["Розминка",100,120,"#FF7A1A","100–120"],["Основна частина",130,160,"#1B57D6","130–160"],["Заминка",60,100,"#0FA3A3","≤ 100"]];
+  bars.forEach((b,i)=>{
+    const y=1014+i*40,x1=mapX(b[1]),x2=mapX(b[2]);
+    s+='<text x="60" y="'+(y+17)+'" fill="#1E2433" font-size="14" font-weight="800">'+b[0]+'</text>';
+    s+='<rect x="'+x1+'" y="'+y+'" width="'+(x2-x1)+'" height="24" rx="12" fill="'+b[3]+'"/>';
+    s+='<text x="'+(x2+12)+'" y="'+(y+17)+'" fill="'+b[3]+'" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">'+b[4]+'</text>';
+  });
+  s+='<line x1="40" y1="1192" x2="860" y2="1192" stroke="#E0D8C4" stroke-width="2"/>';
+  s+='<text x="40" y="1218" fill="#5A6478" font-size="12" font-weight="600">Зразок інфографіки до домашнього завдання • Фізична культура • Медичний фаховий коледж • 2026</text>';
+  s+='<text x="860" y="1218" fill="#D6338F" font-size="12" font-weight="800" text-anchor="end">Створи власну версію!</text>';
+  s+='</svg>';
+  return s;
+}
+h("infographicWrap").innerHTML=buildInfographic();
+h("downloadInfoBtn").addEventListener("click",()=>{
+  const node=h("infographicSvg");if(!node)return;
+  const src='<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(node);
+  const blob=new Blob([src],{type:"image/svg+xml;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="інфографіка-нападаючий-удар-настільний-теніс.svg";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  toast("SVG-зразок завантажено. Тепер — власний дизайн!","success");
+  AudioFX.correct();
+});
+
+/* ---------- sound ---------- */
+function renderSound(){
+  const on=AudioFX.enabled;
+  h("soundBtn").setAttribute("aria-pressed",on?"true":"false");
+  h("icoSoundOn").hidden=!on;h("icoSoundOff").hidden=on;
+  h("soundLabel").textContent=on?"Звук: увімк.":"Звук: вимк.";
+}
+h("soundBtn").addEventListener("click",()=>{AudioFX.toggle();renderSound();});
+
+/* ---------- observers ---------- */
+const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("revealed");revealIO.unobserve(e.target);}}),{threshold:0.12,rootMargin:"0px 0px -30px 0px"});
+document.querySelectorAll("[data-reveal]").forEach(el=>revealIO.observe(el));
+const navLinks=[...document.querySelectorAll(".nav-link")];
+const spyIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(l=>l.classList.toggle("active",l.dataset.target===e.target.id));});
+},{rootMargin:"-42% 0px -52% 0px"});
+["warmup","technique","game","cooldown","quiz","homework"].forEach(id=>spyIO.observe(h(id)));
+const visIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.target.id==="game"){gameIn=e.isIntersecting;if(!gameIn)pauseGame();}
+  if(e.target.id==="technique")techIn=e.isIntersecting;
+  if(e.target.id==="quiz")quizIn=e.isIntersecting;
+}),{threshold:0.2});
+visIO.observe(h("game"));visIO.observe(h("technique"));visIO.observe(h("quiz"));
+window.addEventListener("scroll",()=>{
+  h("topbar").classList.toggle("scrolled",scrollY>10);
+  h("toTop").classList.toggle("show",scrollY>600);
+},{passive:true});
+h("toTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseGame();});
+window.addEventListener("keydown",e=>{
+  if(e.repeat)return;
+  if(e.target.closest("input,textarea,select,button,a"))return;
+  const k=e.key.toLowerCase();
+  if((e.key===" "||e.key==="Enter")&&gameIn&&(G.state==="idle"||G.state==="play"||G.state==="between"||G.state==="end"||G.paused)){e.preventDefault();playerAction();return;}
+  if(k==="p"&&gameIn){G.paused?resumeGame():pauseGame();return;}
+  if(k==="r"&&gameIn){restartSeries();return;}
+  if(quizIn&&qPhase==="question"&&["1","2","3","4"].includes(e.key))answerQuiz(+e.key-1);
+});
+
+/* ---------- resize ---------- */
+function fitAll(){
+  fitCanvas(gameCanvas);fitCanvas(techCanvas);renderMinis();
+  M=metrics();gameDraw();techDraw();
+}
+if(window.ResizeObserver){
+  const ro=new ResizeObserver(()=>{fitCanvas(gameCanvas);fitCanvas(techCanvas);M=metrics();});
+  ro.observe(gameCanvas);ro.observe(techCanvas);
+  const ro2=new ResizeObserver(()=>renderMinis());
+  document.querySelectorAll("canvas.mini-canvas").forEach(c=>ro2.observe(c));
+}else window.addEventListener("resize",fitAll);
+
+/* ---------- master loop ---------- */
+let lastT=performance.now();
+function loop(now){
+  const dt=Math.min(0.035,(now-lastT)/1000);lastT=now;
+  gameTick(dt);gameDraw();
+  techTick(dt);
+  breathTick(dt);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- init ---------- */
+renderPlan();renderProgress();renderSound();
+renderPhaseList();renderTechInfo();updateAutoBtn();
+setPhase(0,false);techViewed.clear();renderPhaseList();
+renderHw();buildQuizRun();updateRecords();setActionLabel();
+fitAll();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
